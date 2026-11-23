@@ -170,35 +170,7 @@ in
         DSDontWriteUSBStores = true;
       };
       "com.apple.AdLib".allowApplePersonalizedAdvertising = false;
-      # Triggers live in modules/darwin-desktop/bettertouchtool/*.bttpreset,
-      # imported by hand; this setting isn't part of a preset export.
-      "com.hegenberg.BetterTouchTool" = {
-        BTTFocusFollowsMouseEnabled = true;
-      };
-      # License key comes from 1Password via restore-licenses, not from here.
-      "pl.maketheweb.cleanshotx" = {
-        analyticsAllowed = false;
-        captureWithoutDesktopIcons = true;
-        confirmVideoDelete = false;
-        cursorHighlightColor = 7;
-        cursorHighlightSize = 50;
-        cursorHighlightStyle = 0;
-        deletePopupAfterDragging = true;
-        displayRecordingTime = true;
-        doNotDisturbWhileRecording = true;
-        highlightClicks = false;
-        maxRecordingResolution = 0;
-        popupAskForDestinationWhenSaving = false;
-        popupSize = 2;
-        recordComputerAudio = true;
-        showKeystrokes = true;
-        snapInAnnotateCrop = true;
-        transparentWindowBackground = false;
-        videoFPS = 60;
-        # Updates come through Homebrew.
-        SUAutomaticallyUpdate = false;
-        SUEnableAutomaticChecks = false;
-      };
+      # Third-party apps live in app-preferences.nix.
     };
   };
 
@@ -234,6 +206,15 @@ in
         ${asUser} /usr/bin/defaults write pbs NSServicesStatus -dict-add '${name}' \
           '<dict><key>enabled_context_menu</key><false/><key>enabled_services_menu</key><false/><key>presentation_modes</key><dict><key>ContextMenu</key><false/><key>ServicesMenu</key><false/></dict></dict>'
       '';
+      # CleanShot stores each hotkey as NSData holding JSON; CustomUserPreferences
+      # can only write a plist string, which CleanShot ignores and resets.
+      # carbonKey uses the same keyCodes as above; carbonModifiers 768 = Cmd+Shift.
+      cleanshotHotkey = name: carbonKey: carbonModifiers: ''
+        ${asUser} /usr/bin/defaults write pl.maketheweb.cleanshotx ${name} -data \
+          "$(printf '%s' '${
+            builtins.toJSON { inherit carbonKey carbonModifiers; }
+          }' | /usr/bin/xxd -p | tr -d '\n')"
+      '';
     in
     ''
       /usr/bin/mdimport /Applications &
@@ -265,6 +246,9 @@ in
       ${hotkeyOff "30" "52" "21" "1179648"} # Save picture of area: Cmd+Shift+4
       ${hotkeyOff "31" "52" "21" "1441792"} # Copy picture of area: Ctrl+Cmd+Shift+4
       ${hotkeyOff "184" "53" "23" "1179648"} # Screenshot and recording options: Cmd+Shift+5
+      ${cleanshotHotkey "LAVAtakeFullscreen" 20 768} # Cmd+Shift+3
+      ${cleanshotHotkey "LAVAtakeArea" 21 768} # Cmd+Shift+4
+      ${cleanshotHotkey "LAVAtakeAllInOne" 23 768} # Cmd+Shift+5
       ${serviceOff "com.apple.Terminal - Open man Page in Terminal - openManPage"} # Cmd+Shift+M
       ${serviceOff "com.apple.Terminal - Search man Page Index in Terminal - searchManPages"} # Cmd+Shift+A
       ${asUser} /System/Library/CoreServices/pbs -flush
