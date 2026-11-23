@@ -38,8 +38,6 @@ let
       "com.microsoft.waveform-audio"
       "com.microsoft.windows-media-wmv"
       "com.microsoft.windows-media-wma"
-      "org.matroska.mkv"
-      "org.matroska.mka"
       "org.webmproject.webm"
       "org.xiph.flac"
       "org.xiph.ogg-audio"
