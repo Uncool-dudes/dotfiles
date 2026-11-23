@@ -50,7 +50,6 @@
       "mochi"
       "mullvad-vpn"
       "orbstack"
-      "paste"
       "popclip"
       "postman"
       "soulver"

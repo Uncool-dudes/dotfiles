@@ -183,14 +183,6 @@
     },
     {
       "action": "allow",
-      "process": "identifier.4788TTJ39Y/com.wiheads.paste-direct",
-      "remote-domains": [
-        "pasteapp.io"
-      ],
-      "notes": "Paste account and subscription"
-    },
-    {
-      "action": "allow",
       "process": "identifier.XZZXE9SED4/com.runningwithcrayons.Alfred",
       "remote-domains": [
         "alfredapp.com"

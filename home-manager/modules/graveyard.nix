@@ -37,6 +37,8 @@
 # balenaetcher - replaced by caligula (TUI ISO flasher)
 # renamer      - Finder batch rename / vidir cover it
 # adobe-creative-cloud - only Acrobat was needed; adobe-acrobat-pro cask instead
+# paste        - subscription, barely used; BTT's clipboard manager (already
+#                licensed) covers history. Hotkeys lived in paste.nix
 # EdgeView 3   - Mac App Store stopgap while qview was gone; qview is back,
 #                packaged from upstream's DMG in darwin-desktop/packages.nix
 # MCP_DOCKER   - docker mcp gateway was a Docker Desktop plugin; dropped

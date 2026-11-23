@@ -9,7 +9,6 @@ let
     "CleanShot X"
     "Mullvad VPN"
     "OrbStack"
-    "Paste"
     "PopClip"
     "TG Pro"
   ];
