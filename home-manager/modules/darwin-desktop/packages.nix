@@ -27,4 +27,9 @@ in
     ffmpegthumbnailer
     qview
   ];
+
+  # Prints the `defaults write` for a setting flipped in System Settings, to
+  # find keys for system.defaults.CustomUserPreferences. uv tool, not nixpkgs:
+  # neither it nor its py-dict-repr dependency is packaged.
+  programs.uv.tool.packages = [ "prefsniff" ];
 }
