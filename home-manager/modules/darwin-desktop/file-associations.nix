@@ -45,8 +45,8 @@ let
       "org.xiph.ogg-audio"
     ];
 
-    # EdgeView 3, from the Mac App Store.
-    "com.djhan.EdgeView-3" = [
+    # qView, packaged in darwin-desktop/packages.nix.
+    "com.interversehq.qView" = [
       "public.image"
       "public.png"
       "public.jpeg"
