@@ -2,6 +2,10 @@
 let
   littlesnitch = "/Applications/Little Snitch.app/Contents/Components/littlesnitch";
 
+  # 1Password vault holding license keys and license files. Account logins
+  # (Mullvad) stay in Private.
+  vault = "Licenses";
+
   # Run once by hand after a fresh install and 1Password sign-in. Not part of
   # activation: `op` needs an unlocked 1Password and may prompt for Touch ID,
   # which a non-interactive switch can't answer.
@@ -15,26 +19,26 @@ let
 
       # Alfred may tie this file to the Mac it was activated on; if Alfred
       # still shows "Activate Powerpack", re-enter the code from 1Password.
-      op document get "Alfred Powerpack license file" --vault Private \
+      op document get "Alfred Powerpack license file" --vault ${vault} \
         --out-file "$support/Alfred/powerpack6.NJ4QLC4T0X.dat" --force
       echo "Alfred Powerpack license restored"
 
-      op document get "BetterTouchTool license file" --vault Private \
+      op document get "BetterTouchTool license file" --vault ${vault} \
         --out-file "$support/BetterTouchTool/bettertouchtool.bttlicense" --force
       echo "BetterTouchTool license restored"
 
-      op document get "Hazel license file" --vault Private \
+      op document get "Hazel license file" --vault ${vault} \
         --out-file "$support/Hazel/license" --force
       echo "Hazel license restored"
 
       /usr/bin/defaults write pl.maketheweb.cleanshotx activationKey \
-        "$(op read --no-newline "op://Private/Cleanshot X/license key")"
+        "$(op read --no-newline "op://${vault}/Cleanshot X/license key")"
       echo "CleanShot license restored"
 
       # Paddle activation files are tied to this Mac's hardware; on other
       # hardware Soulver asks for the license key again instead.
       for f in 558418.padl 558418.spadl; do
-        op document get "Soulver license file $f" --vault Private \
+        op document get "Soulver license file $f" --vault ${vault} \
           --out-file "$support/Soulver 3/$f" --force
       done
       echo "Soulver license restored"
@@ -43,7 +47,7 @@ let
       # Snitch Encryption Key" in the System keychain; if Little Snitch still
       # shows as unregistered, enter the key from the "Little Snitch" item.
       ls_registration="$(mktemp)"
-      op document get "Little Snitch registration file" --vault Private \
+      op document get "Little Snitch registration file" --vault ${vault} \
         --out-file "$ls_registration" --force
       sudo install -m 644 -o root -g wheel "$ls_registration" \
         "/Library/Application Support/Objective Development/Little Snitch/registration.xpl"
@@ -55,7 +59,7 @@ let
       # The CLI refuses until "Allow access via Terminal" is on (Settings ->
       # Security), which a fresh install leaves off.
       ls_model="$(mktemp)"
-      op document get "Little Snitch model backup" --vault Private \
+      op document get "Little Snitch model backup" --vault ${vault} \
         --out-file "$ls_model" --force
       sudo "${littlesnitch}" restore-model "$ls_model"
       rm -f "$ls_model"
@@ -92,10 +96,10 @@ let
       # shellcheck disable=SC2024
       sudo "${littlesnitch}" export-model > "$model"
 
-      if op document get "$title" --vault Private > /dev/null 2>&1; then
-        op document edit "$title" "$model" --vault Private
+      if op document get "$title" --vault ${vault} > /dev/null 2>&1; then
+        op document edit "$title" "$model" --vault ${vault}
       else
-        op document create "$model" --title "$title" --vault Private
+        op document create "$model" --title "$title" --vault ${vault}
       fi
       echo "Little Snitch model backed up to 1Password"
     '';
