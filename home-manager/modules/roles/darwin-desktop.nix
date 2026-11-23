@@ -7,6 +7,7 @@
     ../darwin-desktop/packages.nix
     ../darwin-desktop/karabiner.nix
     ../darwin-desktop/alfred.nix
+    ../darwin-desktop/rcmd.nix
     ../darwin-desktop/licenses.nix
     ../darwin-desktop/login-items.nix
     ../darwin-desktop/nvim-opener.nix

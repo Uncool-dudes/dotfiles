@@ -1,0 +1,148 @@
+# rcmd configuration file
+# Edit this file to customise rcmd's behaviour. Changes are picked up within a few seconds.
+# Full settings reference: run `rcmd config help`
+
+# true: settings this file leaves out reset to defaults on every read
+overrideUserDefaults: true
+
+triggers:
+  triggerKeys: [rctrl]
+  windowTriggerKeys: []
+  stageTriggerKeys: []
+  secondTriggerGestures: [hold, doubleTap]
+  enableAssignHotkey: true
+  enableHideOthersHotkey: false
+  assignKeyTriggerKeys: []
+  hideOnFocusTriggerKeys: []
+  alwaysHideOthers: true
+  doubleTapGapMs: 250
+  doubleTapMaxPressMs: 250
+  doubleTapDisabled: false
+
+# trigger + key → app
+appKeyAssignments:
+  a: {app: '/Applications/Claude.app', launchIfNotRunning: true, whenAlreadyFocusedAction: FollowGlobal}
+  c: {app: '/Applications/Google Chrome.app', launchIfNotRunning: true, whenAlreadyFocusedAction: CycleWindows}
+  d: {app: '/Applications/DEVONthink.app', launchIfNotRunning: true, whenAlreadyFocusedAction: FollowGlobal}
+  f: {app: '/System/Library/CoreServices/Finder.app', launchIfNotRunning: true, whenAlreadyFocusedAction: CycleWindows}
+  g: {app: '~/Applications/Home Manager Apps/Ghostty.app', launchIfNotRunning: true, whenAlreadyFocusedAction: CycleWindows}
+  i: {app: '/System/Applications/Messages.app', launchIfNotRunning: true, whenAlreadyFocusedAction: FollowGlobal}
+  p: {app: '/Applications/1Password.app', launchIfNotRunning: true, whenAlreadyFocusedAction: FollowGlobal}
+  s: {app: '/Applications/Superhuman.app', launchIfNotRunning: true, whenAlreadyFocusedAction: FollowGlobal}
+  t: {app: '/Applications/Things3.app', launchIfNotRunning: true, whenAlreadyFocusedAction: FollowGlobal}
+  w: {app: '/Applications/WhatsApp.app', launchIfNotRunning: true, whenAlreadyFocusedAction: FollowGlobal}
+
+# app → letter → saved window
+windowKeyAssignments: {}
+
+# what the window switcher lists first
+favorites: []
+
+favoritesPrefix: f
+
+stages: []
+
+# typed query → the app it always opens
+searchPins: {}
+
+appSwitcher:
+  showAppSwitcher: true
+  appSwitcherOSDDelay: 200
+  adaptiveFollowupGraceMs: 150
+  appSwitcherFeatures: [runningApps, launchableApps]
+  switcherScreenPlacement: {position: bottom, offsetX: 0, offsetY: 0}
+  osdSize: {width: 570, height: 510}
+  actionKeys: {hideKey: minus, actionKey: equal, exposeKey: period, enableHideAndActionKeys: true}
+  hideOnlyFocusedAppOnMinus: false
+  appSort: name
+  appSortReverse: false
+
+windowSwitcher:
+  windowSwitcherOSDDelay: 200
+  windowSwitcherAppearance: clean
+  osdLook:
+    density: compact
+    backgroundStyle:
+      glass: {opacity: 0}
+    accentColor: system
+    foregroundColor: adaptive
+    keycapColor: adaptive
+    keycapStyle: plaintext
+    searchBarStyle: clean
+    cornerRadius: 14
+    appIconSize: 30
+    iconStyle: native
+    fontStyle: rounded
+    focusStyle: bar
+    rowSeparationStyle: dividers
+  windowSwitcherFeatures: [windows]
+  windowSwitcherDimFocused: false
+  windowSwitcherPlacement: {mirrorAppSwitcher: true}
+  osdSize: {width: 800, height: 650}
+  actionKeys: {windowMinimizeKey: minus, windowAssignKey: equal, enableWindowMinimizeAndAssignKeys: true}
+  minimizeOnlyFocusedWindowOnMinus: true
+
+stageSwitcher: {actionKeys: {stageAssignKey: equal, stageCloseKey: minus, stageRepositionKey: section, stageCloseAction: close}, stageReopenClosedItems: true, showStageSwitcher: true}
+
+tabCycle:
+  enableTabCycle: true
+  tabCycleScope: auto
+  tabCycleSearchScope: allWindows
+  tabCycleInclude: [minimized, hidden]
+  commandTabSwitcher: {left: macos, right: windows}
+  disableSystemCommandTabHotkey: false
+  commandTabPassThroughApps: [codes.rambo.VirtualBuddy, com.apple.ScreenSharing]
+  commandKeySticky: {left: false, right: false}
+  commandKeyCycleKey: {left: true, right: true}
+  stickyAppSwitcher: false
+  windowCycleKey: grave
+  enableWindowCycleKey: true
+  windowCycleShowsTiles: true
+
+spaces: {spaceMode: single, createMissingSpaces: true, osdOnActiveSpaceOnly: false, enableInstantSpaceSwitching: true, instantSpaceSwipe: false}
+
+general:
+  whenAlreadyFocusedAction: Hide
+  focusBehaviour: mainWindow
+  focusBehaviourSingle: mainWindow
+  focusBehaviourMulti: mainWindow
+  focusOnKeyUp: false
+  activationMode: onPress
+  searchMatchMode: anchored
+  osdDisplay: main
+  searchOptionalPrefixes:
+  - google
+  - microsoft
+  - adobe
+  - apple
+  - amazon
+  - affinity
+  - jetbrains
+  - nvidia
+  - parallels
+  - elgato
+  - logitech
+  - synology
+  - wondershare
+  - the
+  - 4k
+  - 8k
+  - 3d
+  showMenubarAppsInSearch: true
+  showLensItemsInSearch: true
+  lensRowCap: 30
+  lensFetchFavicons: false
+  enableQuickKeys: true
+  editorApp: ''
+  terminalApp: ''
+  enableStickySpaceSearch: true
+  enableAppSearch: true
+
+# bundle IDs rcmd never lists
+ignoredApps: [io.maddin.Gestimer2, com.noodlesoft.Hazel, org.pqrs.Karabiner-Elements.Settings, org.pqrs.Karabiner-EventViewer, at.obdev.littlesnitch]
+
+# keys rcmd never takes
+ignoredKeys: []
+
+# bundle IDs where rcmd stops intercepting keys
+appsWhereRcmdIsPaused: [com.apple.ScreenSharing]

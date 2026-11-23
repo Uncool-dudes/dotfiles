@@ -1,0 +1,21 @@
+id: chrome-tabs
+app: com.google.Chrome
+name: Google Chrome tabs
+enabled: true
+list:
+  file: list.js
+  timeout: 3
+focus:
+  file: focus.js
+  timeout: 3
+refresh:
+  on:
+  - activate
+  - launch
+  - switcherOpen
+display:
+  mode: auto
+  max: 300
+  minQueryLength: 2
+  replacesWindows: false
+cache: live

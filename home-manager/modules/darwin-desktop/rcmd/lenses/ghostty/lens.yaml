@@ -1,0 +1,21 @@
+id: ghostty
+app: com.mitchellh.ghostty
+name: Ghostty tabs
+enabled: true
+list:
+  file: list.js
+  timeout: 3
+focus:
+  file: focus.js
+  timeout: 3
+refresh:
+  on:
+  - activate
+  - launch
+  - switcherOpen
+display:
+  mode: auto
+  max: 200
+  minQueryLength: 2
+  replacesWindows: true
+cache: live
