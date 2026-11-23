@@ -28,6 +28,9 @@
       "calibre"
       "claude"
       "cleanshot"
+      # Cling (lowtechguys) has no cask and ships an unversioned DMG that
+      # self-updates, so it's installed by hand from lowtechguys.com/cling.
+      "clop"
       "devonthink"
       "font-geist-mono-nerd-font"
       "font-iosevka-nerd-font"
@@ -42,6 +45,7 @@
       # lags upstream.
       "karabiner-elements"
       "little-snitch"
+      "lunar"
       "megasync"
       "microsoft-auto-update"
       "microsoft-excel"
@@ -52,6 +56,7 @@
       "orbstack"
       "popclip"
       "postman"
+      "rcmd"
       "soulver"
       "superhuman"
       "tg-pro"
