@@ -15,6 +15,7 @@
     ../darwin-desktop/nvim-opener.nix
     ../darwin-desktop/file-associations.nix
     ../darwin-desktop/finder-sidebar.nix
+    ../darwin-desktop/pastepal.nix
   ];
 
   # Spotlight/Alfred don't index the symlinks linkApps creates; stateVersion

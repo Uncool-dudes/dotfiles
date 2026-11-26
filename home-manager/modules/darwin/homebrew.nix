@@ -75,6 +75,8 @@
       "WhatsApp" = 310633997;
       "Gestimer 2" = 6447125648;
       "Things 3" = 904280696;
+      # No cask; one App Store purchase also covers the iPhone/iPad app.
+      "PastePal" = 1503446680;
     };
   };
 }
