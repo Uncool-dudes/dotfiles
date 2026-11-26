@@ -15,6 +15,7 @@
     ../darwin-desktop/nvim-opener.nix
     ../darwin-desktop/file-associations.nix
     ../darwin-desktop/finder-sidebar.nix
+    ../darwin-desktop/finder-toolbar.nix
     ../darwin-desktop/pastepal.nix
   ];
 
