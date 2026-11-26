@@ -499,7 +499,7 @@
           ],
           "BTTTriggerConfig" : {
             "BTTNoTouchTimeout" : 0,
-            "BTTHUDText" : "Left",
+            "BTTHUDText" : "Right",
             "BTTGestureForceFeedbackPattern" : 2
           },
           "BTTTriggerLauncherConfig" : {
@@ -512,6 +512,7 @@
           "BTTTriggerTypeDescriptionReadOnly" : "TipTap Left (1 Finger Fix)",
           "BTTTriggerClass" : "BTTTriggerTypeTouchpadAll",
           "BTTUUID" : "F49DFD9F-DFF0-4967-8F57-50BD35B8E86C",
+          "BTTAdditionalConfiguration" : "0.5",
           "BTTRepeatRate" : 0.5,
           "BTTOrder" : 1,
           "BTTActionsToExecute" : [
@@ -529,7 +530,7 @@
           ],
           "BTTTriggerConfig" : {
             "BTTNoTouchTimeout" : 0,
-            "BTTHUDText" : "Right",
+            "BTTHUDText" : "Left",
             "BTTGestureForceFeedbackPattern" : 2
           },
           "BTTTriggerLauncherConfig" : {
