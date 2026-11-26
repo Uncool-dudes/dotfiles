@@ -27,4 +27,23 @@
       done
     done
   '';
+
+  # rcmd keeps a per-window-title usage log (targetUsage, capped at 500
+  # entries, ~110 KB) in its defaults and has no setting to turn it off. Once
+  # full, rcmd 3.8.8 sat at ~90% CPU rewriting it through cfprefsd; clearing
+  # it dropped rcmd to idle. Cleared on every switch until upstream fixes it,
+  # at the cost of rcmd's most-used ranking. rcmd holds the log in memory and
+  # writes it back, so it's quit first and relaunched after.
+  home.activation.rcmdClearUsage = lib.hm.dag.entryAfter [ "rcmdConfig" ] ''
+    if /usr/bin/defaults read com.lowtechguys.rcmd targetUsage >/dev/null 2>&1; then
+      running=false
+      if /usr/bin/pgrep -xq rcmd; then
+        running=true
+        run /usr/bin/osascript -e 'quit app id "com.lowtechguys.rcmd"'
+        for _ in 1 2 3 4 5 6 7 8 9 10; do /usr/bin/pgrep -xq rcmd || break; sleep 0.5; done
+      fi
+      run /usr/bin/defaults delete com.lowtechguys.rcmd targetUsage
+      if $running; then run /usr/bin/open -gj -b com.lowtechguys.rcmd; fi
+    fi
+  '';
 }
