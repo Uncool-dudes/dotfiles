@@ -14,6 +14,13 @@
     ];
   };
 
+  # The JVM language servers Neovim uses for Gradle and Kotlin need a runtime;
+  # macOS's /usr/bin/java is only a stub. Also sets JAVA_HOME.
+  programs.java = {
+    enable = true;
+    package = pkgs.jdk21;
+  };
+
   programs.go = {
     enable = true;
     telemetry.mode = "off";
