@@ -29,8 +29,6 @@
       "calibre"
       "claude"
       "cleanshot"
-      # Cling (lowtechguys) has no cask and ships an unversioned DMG that
-      # self-updates, so it's installed by hand from lowtechguys.com/cling.
       "clop"
       "devonthink"
       "font-geist-mono-nerd-font"
@@ -62,6 +60,7 @@
       "soulver"
       "superhuman"
       "tg-pro"
+      "thelowtechguys-cling"
       "ti-connect-ce"
       "typora"
       "visual-studio-code"
