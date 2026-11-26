@@ -76,9 +76,13 @@
   # Full debuginfo makes a Tauri app's dev target/ about 4.5G per worktree. Line tables
   # still give file:line in panics and backtraces for workspace crates; dependencies
   # get none, since stepping into them is rare. A repo's own [profile.dev] wins.
+  # Incremental off: its session caches get rewritten on every clippy/test run (GBs of
+  # disk writes per agent loop, and heat), and sccache can't cache incremental crates.
+  # Costs ~0.3-0.5s per small-crate rebuild. CARGO_INCREMENTAL=1 re-enables it per shell.
   home.file.".cargo/config.toml".source = (pkgs.formats.toml { }).generate "cargo-config.toml" {
     profile.dev = {
       debug = "line-tables-only";
+      incremental = false;
       package."*".debug = false;
     };
   };
