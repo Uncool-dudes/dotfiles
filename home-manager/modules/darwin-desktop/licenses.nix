@@ -66,8 +66,11 @@ let
       echo "Little Snitch rules, profiles and subscriptions restored"
 
       # Every login registers a new device and accounts cap out at 5, so skip
-      # when this Mac is already logged in.
-      if /usr/local/bin/mullvad account get | grep -q '^Mullvad account:'; then
+      # when this Mac is already logged in. Output captured first: grep -q
+      # exits on the first match, and under pipefail the SIGPIPE it sends
+      # mullvad fails the check, so a logged-in Mac tried to log in again.
+      mullvad_account="$(/usr/local/bin/mullvad account get)"
+      if grep -q '^Mullvad account:' <<< "$mullvad_account"; then
         echo "Mullvad already logged in"
       else
         /usr/local/bin/mullvad account login \
