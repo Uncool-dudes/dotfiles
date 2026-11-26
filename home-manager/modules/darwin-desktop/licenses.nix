@@ -35,6 +35,14 @@ let
         "$(op read --no-newline "op://${vault}/Cleanshot X/license key")"
       echo "CleanShot license restored"
 
+      # Same link as "Activate with your offline license key" in the license
+      # email: base64 of "<registered name>/<key>". Works without the online
+      # account login; opens Bartender, so it must be installed first.
+      bartender_name="$(op read --no-newline "op://${vault}/Bartender/reg_name")"
+      bartender_key="$(op read --no-newline "op://${vault}/Bartender/reg_code")"
+      /usr/bin/open "bartender7license://$(printf '%s/%s' "$bartender_name" "$bartender_key" | /usr/bin/base64)"
+      echo "Bartender: confirm activation in the window that opened"
+
       # Paddle activation files are tied to this Mac's hardware; on other
       # hardware Soulver asks for the license key again instead.
       for f in 558418.padl 558418.spadl; do
@@ -77,6 +85,11 @@ let
           "$(op read --no-newline "op://Private/Mullvad VPN/account number")"
         echo "Mullvad logged in"
       fi
+
+      # Proxyman activates online against a 2-seat cap, so the key is entered
+      # in the app rather than restored here; free a seat in the License
+      # Manager first if both are taken.
+      echo "Proxyman: Proxyman menu -> Register License, key in op://${vault}/Proxyman/license key"
 
       echo "Restart Alfred, BetterTouchTool, Hazel, CleanShot, Soulver and Little Snitch to pick up the licenses."
     '';
