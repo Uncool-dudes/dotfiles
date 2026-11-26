@@ -8,8 +8,12 @@ usage() {
   exit 1
 }
 
+# Main checkout root, even when called from inside a linked worktree - --show-toplevel
+# would return the worktree itself and nest a second <worktree>.worktrees dir.
 repo_root() {
-  git rev-parse --show-toplevel 2>/dev/null || { gum log -l error "not inside a git repo" >&2; exit 1; }
+  local common; common=$(git rev-parse --path-format=absolute --git-common-dir 2>/dev/null) \
+    || { gum log -l error "not inside a git repo" >&2; exit 1; }
+  dirname "$common"
 }
 
 wt_dir() {
@@ -19,6 +23,16 @@ wt_dir() {
 
 wt_path() {
   echo "$(wt_dir)/$1"
+}
+
+# Prints "<path>\t<branch>" per worktree under wt_dir. Read from git, not a glob:
+# slashed branch names (ananth/notes) nest directories, so */ only sees "ananth".
+# Detached-HEAD worktrees have no branch line and are skipped.
+managed_worktrees() {
+  git worktree list --porcelain | awk -v dir="$(wt_dir)/" '
+    /^worktree / { path = substr($0, 10) }
+    /^branch /   { if (index(path, dir) == 1) print path "\t" substr($0, 19) }
+  '
 }
 
 cmd_add() {
@@ -85,10 +99,10 @@ cmd_run() {
   [[ -n "$name" && $# -gt 0 ]] || usage
 
   if [[ "$name" == "all" ]]; then
-    local wtdir; wtdir=$(wt_dir)
-    [[ -d "$wtdir" ]] || { gum log -l error "no $wtdir" >&2; exit 1; }
-    for d in "$wtdir"/*/; do
-      gum log -l info "running in: ${d%/}"
+    local line d
+    for line in ${(f)"$(managed_worktrees)"}; do
+      d=${line%%$'\t'*}
+      gum log -l info "running in: $d"
       (cd "$d" && "$@")
     done
   else
@@ -102,28 +116,27 @@ cmd_pull() { cmd_run all git pull origin main }
 
 cmd_clean() {
   (( $+commands[gh] )) || { gum log -l error "gh not found" >&2; exit 1; }
-  local wtdir; wtdir=$(wt_dir)
-  [[ -d "$wtdir" ]] || { gum log -l error "no $wtdir" >&2; exit 1; }
-
   # gh poi can't delete a branch checked out in a worktree, so remove the
   # worktree first for any branch whose PR already merged or closed.
-  for d in "$wtdir"/*/; do
-    local name; name=$(basename "${d%/}")
-    local state; state=$(gh pr view "$name" --json state -q .state 2>/dev/null) || continue
+  local line d name state
+  for line in ${(f)"$(managed_worktrees)"}; do
+    d=${line%%$'\t'*} name=${line#*$'\t'}
+    state=$(gh pr view "$name" --json state -q .state 2>/dev/null) || continue
     if [[ "$state" == "MERGED" || "$state" == "CLOSED" ]]; then
       gum log -l info "removing worktree for $state pr: $name"
       git worktree remove "$d" 2>/dev/null || git worktree remove --force "$d"
     fi
   done
   git worktree prune
-  gh poi --state merged,closed
+  # --state takes a single value; "merged,closed" makes gh poi print usage and do nothing.
+  gh poi --state merged
+  gh poi --state closed
 }
 
 cmd_status() {
-  local wtdir; wtdir=$(wt_dir)
-  [[ -d "$wtdir" ]] || { gum log -l error "no $wtdir" >&2; exit 1; }
-  for d in "$wtdir"/*/; do
-    local name; name=$(basename "${d%/}")
+  local line d name
+  for line in ${(f)"$(managed_worktrees)"}; do
+    d=${line%%$'\t'*} name=${line#*$'\t'}
     if [[ -n "$(git -C "$d" status -s)" ]]; then
       echo "$name: dirty"
     else
