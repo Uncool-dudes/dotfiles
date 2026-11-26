@@ -25,6 +25,9 @@ in
     # ISO-to-USB flashing; replaces the balenaetcher cask.
     caligula
     ffmpegthumbnailer
+    # Per-component power (CPU/GPU/ANE watts) and temps without sudo, unlike
+    # powermetrics.
+    macmon
     qview
   ];
 
