@@ -133,6 +133,20 @@
         IdentityFile = "~/.ssh/work.pub";
       };
 
+      # Throwaway Debian test VM for ratchio/deploy (Spot; IP can change after a reclaim).
+      "test1" = {
+        HostName = "34.93.202.220";
+        User = "ananth";
+        IdentityFile = "~/.ssh/work.pub";
+      };
+
+      # Same VM as the Jenkins deploy user: the forced command runs, never a shell.
+      "test1-deploy" = {
+        HostName = "34.93.202.220";
+        User = "deploy";
+        IdentityFile = "~/.ssh/work.pub";
+      };
+
       "dev2" = {
         HostName = "dev2.ratch.ai";
         User = "ananth";
