@@ -52,10 +52,19 @@ in
       autohide = true;
       autohide-delay = 0.0;
       autohide-time-modifier = 0.2;
-      tilesize = 57;
+      tilesize = 44;
+      # Only running apps; Alfred and rcmd do the launching, so pinned
+      # persistent-apps stay hidden and open-app dots carry no information.
+      static-only = true;
+      show-process-indicators = false;
       mru-spaces = false;
       show-recents = false;
       expose-group-apps = true;
+      minimize-to-application = true;
+      mineffect = "scale";
+      launchanim = false;
+      # Hidden (Cmd+H) apps show dimmed.
+      showhidden = true;
       # Hot corners. Top-left stays off: the Apple menu lives there and
       # misfires are common.
       wvous-tl-corner = 1; # disabled
@@ -82,6 +91,8 @@ in
       FXPreferredViewStyle = "clmv";
       NewWindowTarget = "Home";
       ShowExternalHardDrivesOnDesktop = true;
+      # USB sticks and SD cards stay in the sidebar only.
+      ShowRemovableMediaOnDesktop = false;
       AppleShowAllExtensions = true;
       ShowPathbar = true;
       FXEnableExtensionChangeWarning = false;
@@ -134,6 +145,8 @@ in
 
     trackpad = {
       Clicking = true;
+      # Three-finger drag would take over the three-finger swipes (Mission
+      # Control, switching spaces).
       TrackpadThreeFingerDrag = false;
     };
 
@@ -141,6 +154,7 @@ in
       AppleInterfaceStyle = "Dark";
       ApplePressAndHoldEnabled = false;
       NSAutomaticSpellingCorrectionEnabled = false;
+      NSAutomaticCapitalizationEnabled = false;
       NSAutomaticQuoteSubstitutionEnabled = false;
       NSAutomaticDashSubstitutionEnabled = false;
       NSAutomaticPeriodSubstitutionEnabled = false;
@@ -153,6 +167,8 @@ in
       AppleKeyboardUIMode = 3;
       # Ctrl+Cmd+drag moves a window from anywhere inside it.
       NSWindowShouldDragOnGesture = true;
+      # Natural scrolling, kept explicit so a stray toggle gets reset.
+      "com.apple.swipescrolldirection" = true;
       AppleShowScrollBars = "WhenScrolling";
       # Clicking the scrollbar track jumps there instead of paging.
       AppleScrollerPagingBehavior = true;
@@ -170,6 +186,14 @@ in
         DSDontWriteUSBStores = true;
       };
       "com.apple.AdLib".allowApplePersonalizedAdvertising = false;
+      # No nix-darwin option for these yet.
+      "com.apple.dock".enterMissionControlByTopWindowDrag = false;
+      "com.apple.finder".FXEnableRemoveFromICloudDriveWarning = false;
+      # No "Use for Time Machine?" prompt for every new drive.
+      "com.apple.TimeMachine".DoNotOfferNewDisksForBackup = true;
+      # Double-clicking a title bar fills the screen; dragging the window
+      # away restores its old size, unlike Zoom.
+      NSGlobalDomain.AppleActionOnDoubleClick = "Fill";
       # Third-party apps live in app-preferences.nix.
     };
   };
@@ -253,6 +277,9 @@ in
       ${serviceOff "com.apple.Terminal - Search man Page Index in Terminal - searchManPages"} # Cmd+Shift+A
       ${asUser} /System/Library/CoreServices/pbs -flush
       ${asUser} /usr/bin/defaults -currentHost write com.apple.Spotlight MenuItemHidden -int 1
+      # Plugging in an iPhone or camera doesn't open Photos. Per-host key, so
+      # CustomUserPreferences can't set it.
+      ${asUser} /usr/bin/defaults -currentHost write com.apple.ImageCapture disableHotPlug -bool true
       ${asUser} /System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u
     '';
 
