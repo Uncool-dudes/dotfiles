@@ -209,10 +209,8 @@
               "BTTTriggerParentUUID" : "3FAAD800-61B7-4BC6-88DD-F44E0600911A",
               "BTTIsPureAction" : true,
               "BTTUUID" : "1EA03E72-0471-4ABE-99CC-71BD1C291901",
-              "BTTPredefinedActionType" : 177,
-              "BTTPredefinedActionName" : "Show  or  Hide Specific Application",
-              "BTTAppToShowOrHide" : "/Applications/Ghostty.app",
-              "BTTShowHideAppConfig" : "{\"BTTShowHideSpecificAppMoveToSpace\":\"BTTShowHideSpecificAppHiddenToCurrentSpace\",\"BTTShowHideSpecificAppOnlyShow\":true,\"BTTShowHideSpecificAppOnlyHide\":false,\"BTTShowHideSpecificAffectedWindow\":\"BTTShowHideSpecificAppAffectLastUsedWindow\",\"BTTShowHideSpecificMinimizeInstead\":false,\"BTTShowHideSpecificAppRegex\":\"\",\"BTTShowHideSpecificAppOnlyTreatActiveAsVisible\":true,\"BTTShowHideSpecificAppOnlyIfRunning\":false,\"BTTShowHideSpecificAppCMDN\":false,\"BTTShowHideSpecificAppMoveToCurrentSpace\":false,\"BTTShowHideSpecificAppMoveAllToCurrentSpace\":false}",
+              "BTTPredefinedActionType" : 1,
+              "BTTPredefinedActionName" : "Middle Click (At Current Mouse Position)",
               "BTTOrder" : 9
             }
           ],
