@@ -38,8 +38,11 @@ in
   };
 
   # macOS default is 5 min; re-prompting that often defeats Touch ID's convenience.
+  # pmset: exact args only, so lidwake's background timer (zsh/extra.zsh) can
+  # turn it off with sudo -n long after the Touch ID timestamp expired.
   security.sudo.extraConfig = ''
     Defaults timestamp_timeout=30
+    ${user} ALL=(root) NOPASSWD: /usr/bin/pmset -a disablesleep 0, /usr/bin/pmset -a disablesleep 1
   '';
 
   # Key remaps live in Karabiner (modules/darwin-desktop/karabiner/). Mapping

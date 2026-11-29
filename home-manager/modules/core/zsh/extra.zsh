@@ -299,3 +299,43 @@ local _gcloud_sdk="/opt/homebrew/share/google-cloud-sdk"
 [[ -f "$_gcloud_sdk/path.zsh.inc" ]] && source "$_gcloud_sdk/path.zsh.inc"
 [[ -f "$_gcloud_sdk/completion.zsh.inc" ]] && zsh-defer source "$_gcloud_sdk/completion.zsh.inc"
 
+
+# Keep the Mac awake with the lid closed (remote sessions), then sleep normally
+# again after a timer. SleepDisabled is global and survives reboots, so the
+# timer is the safety net; it also stops early below 20% on battery, the
+# forgot-it-in-a-bag case. sudo -n relies on the NOPASSWD rule in
+# modules/darwin/system.nix.
+function lidwake() {
+  local pidfile=${XDG_STATE_HOME:-$HOME/.local/state}/lidwake.pid secs spec=${1:-30m}
+  case $spec in
+    status) pmset -g | rg -q 'SleepDisabled\s+1' && print on || print off; return ;;
+    off) secs=0 ;;
+    <->m) secs=$(( ${spec%m} * 60 )) ;;
+    <->h) secs=$(( ${spec%h} * 3600 )) ;;
+    *) print -u2 "usage: lidwake [30m|2h|off|status]"; return 1 ;;
+  esac
+
+  [[ -f $pidfile ]] && kill "$(<$pidfile)" 2>/dev/null
+  rm -f $pidfile
+  if (( secs == 0 )); then
+    sudo -n pmset -a disablesleep 0
+    return
+  fi
+
+  sudo -n pmset -a disablesleep 1 || return
+  mkdir -p ${pidfile:h}
+  nohup zsh -fc '
+    zmodload zsh/datetime
+    end=$(( EPOCHSECONDS + $1 ))
+    while (( EPOCHSECONDS < end )); do
+      sleep 60
+      batt=$(pmset -g batt)
+      [[ $batt == *"Battery Power"* && $batt =~ "([0-9]+)%" ]] && (( match[1] < 20 )) && break
+    done
+    sudo -n pmset -a disablesleep 0
+    rm -f $2
+  ' lidwake $secs $pidfile >/dev/null 2>&1 &
+  print $! >$pidfile
+  disown
+  print "lid wake on until $(date -v+${secs}S +%H:%M)"
+}
