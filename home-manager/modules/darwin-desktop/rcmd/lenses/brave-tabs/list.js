@@ -4,7 +4,7 @@ const windowCount = $.NSProcessInfo.processInfo.environment
   .objectForKey("RCMD_APP_WINDOW_COUNT");
 if (windowCount && windowCount.js === "0") { "" } else {
 
-const browser = Application("Google Chrome");
+const browser = Application("Brave Browser");
 const rows = [];
 
 browser.windows().forEach(window => {

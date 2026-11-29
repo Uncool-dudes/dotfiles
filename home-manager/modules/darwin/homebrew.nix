@@ -23,13 +23,11 @@
       "gcloud-cli"
       "1password"
       "1password-cli"
-      "alcove"
       "alfred"
-      "bartender"
       "bettertouchtool"
+      "brave-browser"
       "calibre"
       "claude"
-      "cleanshot"
       "clop"
       "devonthink"
       "font-geist-mono-nerd-font"
@@ -37,7 +35,6 @@
       "font-iosevka-ss08"
       "font-victor-mono-nerd-font"
       "forklift"
-      "google-chrome"
       "hazel"
       "iina"
       "jetbrains-toolbox"
@@ -46,7 +43,6 @@
       # lags upstream.
       "karabiner-elements"
       "little-snitch"
-      "lunar"
       "megasync"
       "microsoft-auto-update"
       "microsoft-excel"
@@ -71,10 +67,13 @@
     ];
 
     masApps = {
-      "Amphetamine" = 937984704;
+      "1Password for Safari" = 1569813296;
       "Keka" = 470158793;
       "WhatsApp" = 310633997;
-      "Gestimer 2" = 6447125648;
+      # Paid: buy once in the App Store; mas can only install apps already owned.
+      "SponsorBlock for Safari" = 1573461917;
+      "uBlock Origin Lite" = 6745342698;
+      "Vimari" = 1480933944;
       "Things 3" = 904280696;
       # No cask; one App Store purchase also covers the iPhone/iPad app.
       "PastePal" = 1503446680;

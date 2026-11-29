@@ -6,12 +6,9 @@ let
   # App name -> bundle ID.
   apps = {
     "Alfred 6" = "com.runningwithcrayons.Alfred";
-    "Bartender 7" = "com.surteesstudios.Bartender";
     "BetterTouchTool" = "com.hegenberg.BetterTouchTool";
-    "CleanShot X" = "pl.maketheweb.cleanshotx";
     "Cling" = "com.lowtechguys.Cling";
     "Clop" = "com.lowtechguys.Clop";
-    "Lunar" = "fyi.lunar.Lunar";
     "Mullvad VPN" = "net.mullvad.vpn";
     "OrbStack" = "dev.kdrag0n.MacVirt";
     "PastePal" = "com.onmyway133.PastePal";
@@ -56,10 +53,11 @@ in
   '';
 
   # Setting the HTTP handler makes macOS show a confirmation dialog, so only
-  # ask when Chrome isn't already the default.
+  # ask when Brave isn't already the default. defaultbrowser names a browser
+  # by its lowercased bundle ID suffix: com.brave.Browser -> browser.
   home.activation.defaultBrowser = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-    if ! ${pkgs.defaultbrowser}/bin/defaultbrowser | grep -q '^\* chrome$'; then
-      run ${pkgs.defaultbrowser}/bin/defaultbrowser chrome
+    if ! ${pkgs.defaultbrowser}/bin/defaultbrowser | grep -q '^\* browser$'; then
+      run ${pkgs.defaultbrowser}/bin/defaultbrowser browser
     fi
   '';
 }

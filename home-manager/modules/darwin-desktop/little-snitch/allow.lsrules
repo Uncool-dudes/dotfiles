@@ -4,25 +4,27 @@
   "rules": [
     {
       "action": "allow",
-      "process": "identifier.EQHXZ8M8AV/com.google.Chrome",
+      "process": "identifier.KL8N8XSYF4/com.brave.Browser",
       "remote": "any",
       "notes": "Browser"
     },
     {
       "action": "allow",
-      "process": "identifier.EQHXZ8M8AV/com.google.Chrome.helper",
+      "process": "identifier.KL8N8XSYF4/com.brave.Browser.helper",
       "remote": "any",
       "notes": "Network helper: Chromium/Electron apps connect from a separate helper process with its own code ID"
     },
     {
       "action": "allow",
-      "process": "identifier.EQHXZ8M8AV/com.google.GoogleUpdater",
-      "remote-domains": [
-        "google.com",
-        "googleapis.com",
-        "gvt1.com"
-      ],
-      "notes": "Chrome updates"
+      "process": "identifier.APPLE/com.apple.Safari",
+      "remote": "any",
+      "notes": "Safari"
+    },
+    {
+      "action": "allow",
+      "process": "identifier.APPLE/com.apple.WebKit.Networking",
+      "remote": "any",
+      "notes": "Safari page loads and Safari extensions; also any app's WebKit views"
     },
     {
       "action": "allow",
@@ -185,7 +187,8 @@
       "action": "allow",
       "process": "identifier.XZZXE9SED4/com.runningwithcrayons.Alfred",
       "remote-domains": [
-        "alfredapp.com"
+        "alfredapp.com",
+        "alfred.app"
       ],
       "notes": "Alfred updates and Powerpack check"
     },
@@ -196,15 +199,6 @@
         "folivora.ai"
       ],
       "notes": "BTT updates and license"
-    },
-    {
-      "action": "allow",
-      "process": "identifier.AFJU4P8ZV4/pl.maketheweb.cleanshotx",
-      "remote-domains": [
-        "cleanshot.com",
-        "cleanshot.cloud"
-      ],
-      "notes": "CleanShot updates, license, cloud uploads"
     },
     {
       "action": "allow",
@@ -224,10 +218,20 @@
     },
     {
       "action": "allow",
+      "process": "identifier.86Z3GCJ4MF/86Z3GCJ4MF.com.noodlesoft.HazelHelper",
+      "remote-domains": [
+        "noodlesoft.com"
+      ],
+      "notes": "Hazel's background helper runs the rules and checks for updates"
+    },
+    {
+      "action": "allow",
       "process": "identifier.SBA8TXW9N6/app.soulver.mac",
       "remote-domains": [
         "soulver.app",
-        "paddle.com"
+        "paddle.com",
+        "paddleapi.com",
+        "soulver.services"
       ],
       "notes": "Soulver updates, Paddle license, currency rates"
     },
@@ -270,7 +274,9 @@
       "action": "allow",
       "process": "identifier.2BUA8C4S2C/com.1password.op",
       "remote-domains": [
-        "1password.com"
+        "1password.com",
+        "1passwordusercontent.com",
+        "agilebits.com"
       ],
       "notes": "1Password CLI (Homebrew cask, signed)"
     },
@@ -281,6 +287,58 @@
         "calibre-ebook.com"
       ],
       "notes": "calibre updates and metadata"
+    },
+    {
+      "action": "allow",
+      "process": "identifier.3X57WP8E8V/com.proxyman.NSProxy",
+      "remote": "any",
+      "notes": "Debugging proxy: forwards to arbitrary hosts by design"
+    },
+    {
+      "action": "allow",
+      "process": "identifier.J3CP9BBBN6/com.binarynights.ForkLift",
+      "remote": "any",
+      "notes": "File manager: SFTP/S3/WebDAV to arbitrary hosts, plus updates"
+    },
+    {
+      "action": "allow",
+      "process": "identifier.G43BCU2T37/org.pqrs.Karabiner-Elements.Settings",
+      "remote-domains": [
+        "pqrs.org"
+      ],
+      "notes": "Karabiner updates"
+    },
+    {
+      "action": "allow",
+      "process": "identifier.RDDXV84A73/com.lowtechguys.Clop",
+      "remote-domains": [
+        "lowtechguys.com"
+      ],
+      "notes": "Clop updates and license"
+    },
+    {
+      "action": "allow",
+      "process": "identifier.RDDXV84A73/com.lowtechguys.rcmd",
+      "remote-domains": [
+        "lowtechguys.com"
+      ],
+      "notes": "rcmd updates and license"
+    },
+    {
+      "action": "allow",
+      "process": "identifier.RDDXV84A73/com.lowtechguys.Cling",
+      "remote-domains": [
+        "lowtechguys.com"
+      ],
+      "notes": "Cling updates and license"
+    },
+    {
+      "action": "allow",
+      "process": "identifier.LQA3CS5MM7/com.yubico.yubioath",
+      "remote-domains": [
+        "yubico.com"
+      ],
+      "notes": "Yubico Authenticator updates"
     },
     {
       "action": "allow",
@@ -332,6 +390,23 @@
         "crates.io"
       ],
       "notes": "Language package registries"
+    },
+    {
+      "action": "allow",
+      "process": "any",
+      "remote-domains": [
+        "nodejs.org",
+        "rust-lang.org"
+      ],
+      "notes": "Toolchain installers: fnm (Node), rustup (Rust); Nix binaries, path changes per update"
+    },
+    {
+      "action": "allow",
+      "process": "any",
+      "remote-domains": [
+        "dash0.com"
+      ],
+      "notes": "Dash0 MCP server and OTel export from Claude Code (Nix binary, path changes per update)"
     },
     {
       "action": "allow",

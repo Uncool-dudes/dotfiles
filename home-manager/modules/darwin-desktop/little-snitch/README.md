@@ -24,7 +24,7 @@ Blocklists (Rules -> Blocklists -> "+"), all from
 | Native Windows/Office | Microsoft Office telemetry | `https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/native.winoffice-onlydomains.txt` |
 | Threat Intelligence mini | active phishing and malware hosts | `https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/tif.mini-onlydomains.txt` |
 
-Blocklists apply to every app, Chrome included. If a site or app breaks,
+Blocklists apply to every app, Brave included. If a site or app breaks,
 check the connection in Network Monitor and add an exception rather than
 dropping the whole list.
 

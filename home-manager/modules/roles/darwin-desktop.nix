@@ -9,12 +9,11 @@
     ../darwin-desktop/alfred.nix
     ../darwin-desktop/rcmd.nix
     ../darwin-desktop/clop.nix
-    ../darwin-desktop/chrome.nix
+    ../darwin-desktop/brave.nix
     ../darwin-desktop/licenses.nix
     ../darwin-desktop/login-items.nix
     ../darwin-desktop/nvim-opener.nix
     ../darwin-desktop/file-associations.nix
-    ../darwin-desktop/finder-sidebar.nix
     ../darwin-desktop/finder-toolbar.nix
     ../darwin-desktop/pastepal.nix
   ];

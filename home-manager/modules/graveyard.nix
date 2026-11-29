@@ -43,4 +43,17 @@
 #                packaged from upstream's DMG in darwin-desktop/packages.nix
 # MCP_DOCKER   - docker mcp gateway was a Docker Desktop plugin; dropped
 #                with the switch to OrbStack
+# cleanshot    - macOS native screenshots (Cmd+Shift+3/4/5, markup, recording)
+#                cover it; native saves to ~/screenshots so Clop still compresses
+# lunar        - macOS handles brightness natively; no external display needing DDC
+# amphetamine  - `caffeinate -dimsu`; its Alfred workflow (Amphetamine Dose) went too
+# gestimer     - Siri / Spotlight timers and Reminders with a time
+# google-chrome - Brave instead: self-hostable, E2E-encrypted sync (go-sync)
+# bartender    - no notch on this Mac; Tahoe menu bar settings hide items.
+#                License restore lived in licenses.nix (git history)
+# alcove       - notch Dynamic Island; this Mac's PROLED display has a native one
+# mysides      - Finder sidebar favorites; nixpkgs ships a 2017 x86_64-only
+#                build (needs Rosetta, being deprecated). Sidebar set by hand
+#                in Finder Settings; config was darwin-desktop/finder-sidebar.nix
+# surfingkeys  - Vimium instead; old config only remapped keys to Vimium's
 { }

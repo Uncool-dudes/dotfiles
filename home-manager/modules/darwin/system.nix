@@ -72,7 +72,7 @@ in
       wvous-bl-corner = 3; # application windows
       wvous-br-corner = 14; # Quick Note (macOS default)
       persistent-apps = [
-        "/Applications/Google Chrome.app"
+        "/Applications/Brave Browser.app"
         "/System/Applications/Calendar.app"
         "/Applications/Superhuman.app"
       ];
@@ -118,6 +118,12 @@ in
     };
 
     loginwindow.GuestEnabled = false;
+
+    # Clop watches this dir to compress new screenshots and recordings.
+    screencapture = {
+      location = "~/screenshots";
+      show-thumbnail = true;
+    };
 
     # Reads as "Tue 18 Nov 5:07". macOS can't show the day number without the
     # month; ShowDate = 2 would drop both.
@@ -209,13 +215,11 @@ in
   # - Keyboard focus (Ctrl+F1-F8), VoiceOver (Cmd+F5) and Terminal's man page
   #   services (Cmd+Shift+M/A): collide with IDE bindings (e.g. JetBrains
   #   Find Action) and are easy to trigger by accident.
-  # - Screenshots (Cmd+Shift+3/4/5 and their Ctrl copy variants): CleanShot X
-  #   owns them.
   # The hotkeys use -dict-add since CustomUserPreferences would replace the
   # whole AppleSymbolicHotKeys dict (or NSServicesStatus) and wipe every other
   # customization.
   # parameters are (char, keyCode, modifier mask): char 65535 = none,
-  # keyCode 49 = space, 18 = 1, 20/21/23 = 3/4/5, 123-126 = left/right/down/up, F1-F8 =
+  # keyCode 49 = space, 18 = 1, 123-126 = left/right/down/up, F1-F8 =
   # 122/120/99/118/96/97/98/100; mask 262144 = Ctrl, 131072 = Shift,
   # 524288 = Opt, 1048576 = Cmd, 8388608 = Fn (set on arrow and F keys).
   system.activationScripts.postActivation.text =
@@ -229,15 +233,6 @@ in
       serviceOff = name: ''
         ${asUser} /usr/bin/defaults write pbs NSServicesStatus -dict-add '${name}' \
           '<dict><key>enabled_context_menu</key><false/><key>enabled_services_menu</key><false/><key>presentation_modes</key><dict><key>ContextMenu</key><false/><key>ServicesMenu</key><false/></dict></dict>'
-      '';
-      # CleanShot stores each hotkey as NSData holding JSON; CustomUserPreferences
-      # can only write a plist string, which CleanShot ignores and resets.
-      # carbonKey uses the same keyCodes as above; carbonModifiers 768 = Cmd+Shift.
-      cleanshotHotkey = name: carbonKey: carbonModifiers: ''
-        ${asUser} /usr/bin/defaults write pl.maketheweb.cleanshotx ${name} -data \
-          "$(printf '%s' '${
-            builtins.toJSON { inherit carbonKey carbonModifiers; }
-          }' | /usr/bin/xxd -p | tr -d '\n')"
       '';
     in
     ''
@@ -265,14 +260,6 @@ in
       ${hotkeyOff "13" "65535" "98" "8650752"} # Change the way Tab moves focus: Ctrl+F7
       ${hotkeyOff "57" "65535" "100" "8650752"} # Move focus to status menus: Ctrl+F8
       ${hotkeyOff "59" "65535" "96" "9437184"} # Turn VoiceOver on/off: Cmd+F5
-      ${hotkeyOff "28" "51" "20" "1179648"} # Save picture of screen: Cmd+Shift+3
-      ${hotkeyOff "29" "51" "20" "1441792"} # Copy picture of screen: Ctrl+Cmd+Shift+3
-      ${hotkeyOff "30" "52" "21" "1179648"} # Save picture of area: Cmd+Shift+4
-      ${hotkeyOff "31" "52" "21" "1441792"} # Copy picture of area: Ctrl+Cmd+Shift+4
-      ${hotkeyOff "184" "53" "23" "1179648"} # Screenshot and recording options: Cmd+Shift+5
-      ${cleanshotHotkey "LAVAtakeFullscreen" 20 768} # Cmd+Shift+3
-      ${cleanshotHotkey "LAVAtakeArea" 21 768} # Cmd+Shift+4
-      ${cleanshotHotkey "LAVAtakeAllInOne" 23 768} # Cmd+Shift+5
       ${serviceOff "com.apple.Terminal - Open man Page in Terminal - openManPage"} # Cmd+Shift+M
       ${serviceOff "com.apple.Terminal - Search man Page Index in Terminal - searchManPages"} # Cmd+Shift+A
       ${asUser} /System/Library/CoreServices/pbs -flush

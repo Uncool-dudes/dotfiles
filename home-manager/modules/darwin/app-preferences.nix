@@ -5,7 +5,7 @@ let
   # `brew upgrade` compares against the version brew recorded at install and
   # can roll a self-updated app back. Both keys pre-answer Sparkle's "check
   # automatically?" prompt. An app whose Info.plist sets
-  # SUAllowsAutomaticUpdates = false (CleanShot) still only checks and asks.
+  # SUAllowsAutomaticUpdates = false still only checks and asks.
   sparkleApps = [
     "abnerworks.Typora"
     "app.soulver.mac"
@@ -17,8 +17,6 @@ let
     "com.pilotmoon.popclip"
     "com.tunabellysoftware.tgpro"
     "dev.kdrag0n.MacVirt"
-    "fyi.lunar.Lunar"
-    "pl.maketheweb.cleanshotx"
   ];
   sparkleAutoUpdate = lib.genAttrs sparkleApps (_: {
     SUEnableAutomaticChecks = true;
@@ -51,28 +49,36 @@ in
         BTTFocusFollowsMouseEnabled = true;
       };
 
-      # License key comes from 1Password via restore-licenses, not from here.
-      # Hotkeys are NSData and get written in system.nix's postActivation.
-      "pl.maketheweb.cleanshotx" = {
-        analyticsAllowed = false;
-        captureWithoutDesktopIcons = true;
-        confirmVideoDelete = false;
-        cursorHighlightColor = 7;
-        cursorHighlightSize = 50;
-        cursorHighlightStyle = 0;
-        deletePopupAfterDragging = true;
-        displayRecordingTime = true;
-        doNotDisturbWhileRecording = true;
-        highlightClicks = false;
-        maxRecordingResolution = 0;
-        popupAskForDestinationWhenSaving = false;
-        popupSize = 2;
-        recordComputerAudio = true;
-        showKeystrokes = true;
-        snapInAnnotateCrop = true;
-        transparentWindowBackground = false;
-        videoFPS = 60;
+      # Enterprise policies (chromeenterprise.google/policies). Written as user
+      # defaults, not an MDM profile, so Brave applies them at the
+      # "recommended" level: they set the default, brave://policy shows them,
+      # and mandatory-only policies are ignored. Extensions: brave.nix.
+      "com.brave.Browser" = {
+        # 1Password owns passwords, passkeys, cards and addresses.
+        PasswordManagerEnabled = false;
+        AutofillAddressEnabled = false;
+        AutofillCreditCardEnabled = false;
+        # defaultbrowser in login-items.nix picks the default browser.
+        DefaultBrowserSettingEnabled = false;
+        PromptForDownloadLocation = false;
+        DownloadDirectory = "~/Downloads";
+        # Brave's own extras (support.brave.app Group Policy); Claude extension
+        # covers AI chat.
+        BraveRewardsDisabled = true;
+        BraveWalletDisabled = true;
+        BraveVPNDisabled = true;
+        BraveAIChatEnabled = false;
       };
+
+      # "Show features for web developers": Develop menu + Web Inspector.
+      # Sandboxed container plist; writing it needs Full Disk Access for the
+      # terminal running the switch (Ghostty has it).
+      "com.apple.Safari" = {
+        IncludeDevelopMenu = true;
+        WebKitDeveloperExtrasEnabledPreferenceKey = true;
+        "WebKitPreferences.developerExtrasEnabled" = true;
+      };
+      "com.apple.Safari.SandboxBroker".ShowDevelopMenu = true;
 
       # Sandboxed: `defaults` resolves this domain to the app's container plist.
       # Keka writes every setting on first launch, so these are its full
@@ -158,22 +164,6 @@ in
         UseParentName = false;
         VerifyCompression = false;
         ZipUsingAES = false;
-      };
-
-      # Per-display state (`displays`) is keyed to the hardware's serial, so it
-      # stays out; the app rebuilds it when a display connects.
-      "fyi.lunar.Lunar" = {
-        # Lunar JSON-encodes this enum, quotes included.
-        adaptiveBrightnessMode = ''"Sensor"'';
-        clockMode = false;
-        curveMode = true;
-        enableSentry = false;
-        newXDRMode = false;
-        overrideAdaptiveMode = false;
-        showOptionsMenu = false;
-        subzeroContrast = false;
-        syncMode = false;
-        xdrContrast = false;
       };
 
       # Only keys that differ from the app's bundled Defaults.plist. Fan curves
@@ -280,7 +270,7 @@ in
             identifier = "com.apple.quicktime-movie";
           }
         ];
-        # Only where CleanShot saves: files landing on the Desktop (downloads,
+        # Only where screenshots save (system.nix screencapture.location): files landing on the Desktop (downloads,
         # exports) shouldn't be recompressed unasked.
         dirsHideFloatingResult = [ ];
         imageDirs = [ "~/screenshots" ];

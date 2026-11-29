@@ -2,7 +2,7 @@
 
 const wanted = String(ObjC.unwrap($.NSProcessInfo.processInfo.environment.objectForKey('RCMD_ITEM_ID')));
 
-const browser = Application("Google Chrome");
+const browser = Application("Brave Browser");
 browser.includeStandardAdditions = true;
 
 const windows = browser.windows();

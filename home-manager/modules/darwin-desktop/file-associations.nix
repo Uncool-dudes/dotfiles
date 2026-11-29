@@ -2,7 +2,7 @@
 let
   # Default app per content type, set with duti on every switch. http/https
   # stay in login-items.nix: changing the browser shows a confirmation
-  # dialog, so that step only runs when the browser isn't already Chrome.
+  # dialog, so that step only runs when the browser isn't already Brave.
   handlers = {
     # adobe-acrobat-pro cask; duti skips it until Acrobat is installed.
     "com.adobe.Acrobat.Pro" = [ "com.adobe.pdf" ];
@@ -59,7 +59,7 @@ let
       "org.webmproject.webp"
     ];
 
-    "com.google.chrome" = [ "public.html" ];
+    "com.brave.Browser" = [ "public.html" ];
 
     # Built by nvim-opener.nix.
     "dev.ananthp.nvim-opener" = [

@@ -1,6 +1,6 @@
-id: chrome-tabs
-app: com.google.Chrome
-name: Google Chrome tabs
+id: brave-tabs
+app: com.brave.Browser
+name: Brave tabs
 enabled: true
 list:
   file: list.js

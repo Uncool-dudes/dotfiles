@@ -15,7 +15,7 @@
     run mkdir -p "$HOME/.config/rcmd"
     run install -m 644 ${./rcmd/config.yaml} "$HOME/.config/rcmd/config.yaml"
 
-    # Lenses list what's inside an app (Chrome tabs, Ghostty tabs) for the
+    # Lenses list what's inside an app (Brave tabs, Ghostty tabs) for the
     # switcher's search. install, not cp: store files are read-only, and a
     # copied read-only file would block the next switch from overwriting it.
     for lens in ${./rcmd/lenses}/*; do

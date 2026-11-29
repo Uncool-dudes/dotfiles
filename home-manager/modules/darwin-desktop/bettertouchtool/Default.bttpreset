@@ -235,7 +235,7 @@
               "BTTUUID" : "3D478B56-CFE6-4DBE-862A-AEB35D237EE1",
               "BTTPredefinedActionType" : 177,
               "BTTPredefinedActionName" : "Show  or  Hide Specific Application",
-              "BTTAppToShowOrHide" : "/Applications/Google Chrome.app",
+              "BTTAppToShowOrHide" : "/Applications/Brave Browser.app",
               "BTTShowHideAppConfig" : "{\"BTTShowHideSpecificAppMoveToSpace\":\"BTTShowHideSpecificAppHiddenToCurrentSpace\",\"BTTShowHideSpecificAppOnlyShow\":true,\"BTTShowHideSpecificAppOnlyHide\":false,\"BTTShowHideSpecificAffectedWindow\":\"BTTShowHideSpecificAppAffectLastUsedWindow\",\"BTTShowHideSpecificMinimizeInstead\":false,\"BTTShowHideSpecificAppRegex\":\"\",\"BTTShowHideSpecificAppOnlyTreatActiveAsVisible\":true,\"BTTShowHideSpecificAppOnlyIfRunning\":false,\"BTTShowHideSpecificAppCMDN\":true,\"BTTShowHideSpecificAppMoveToCurrentSpace\":false,\"BTTShowHideSpecificAppMoveAllToCurrentSpace\":false}",
               "BTTOrder" : 12
             }
@@ -409,11 +409,11 @@
       ]
     },
     {
-      "BTTAppBundleIdentifier" : "com.google.Chrome",
-      "BTTAppName" : "Google Chrome",
+      "BTTAppBundleIdentifier" : "com.brave.Browser",
+      "BTTAppName" : "Brave Browser",
       "BTTAppAutoInvertIcon" : 1,
       "BTTAppProcessMatchMode" : 2,
-      "BTTAppProcessName" : "Google Chrome",
+      "BTTAppProcessName" : "Brave Browser",
       "BTTTriggers" : [
         {
           "BTTLastUpdatedAt" : 1794512737.2012911,
