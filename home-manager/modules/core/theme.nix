@@ -5,8 +5,23 @@
 # / `.rgb` instead of hardcoding hex.
 { lib, config, ... }:
 let
+  oxocarbon-dark = import ../../themes/schemes/oxocarbon-dark.nix;
   schemes = {
-    oxocarbon-dark = import ../../themes/schemes/oxocarbon-dark.nix;
+    inherit oxocarbon-dark;
+    # OLED panel: pure black bg leaves pixels off. Old bg moves up to bgAlt
+    # so panels/statuslines still separate from the background.
+    oxocarbon-oled = oxocarbon-dark // {
+      scheme = "Oxocarbon OLED";
+      base00 = {
+        hex = "000000";
+        rgb = {
+          r = 0;
+          g = 0;
+          b = 0;
+        };
+      };
+      base01 = oxocarbon-dark.base00;
+    };
     flexoki-dark = import ../../themes/schemes/flexoki-dark.nix;
   };
 in
@@ -14,7 +29,7 @@ in
   options.theme = {
     active = lib.mkOption {
       type = lib.types.enum (lib.attrNames schemes);
-      default = "oxocarbon-dark";
+      default = "oxocarbon-oled";
       description = "Active base16 color scheme (key into themes/schemes/).";
     };
 

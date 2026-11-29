@@ -19,6 +19,8 @@
       # generated one (disabled in modules/core/stylix.nix); theme.nix's
       # flexoki-dark scheme is kept in sync with this for every other app.
       theme = "Oxocarbon";
+      # theme.nix's oxocarbon-oled: pure black instead of Oxocarbon's #161616.
+      background = "000000";
 
       font-family = "Iosevka SS08";
       font-size = 15;
@@ -29,8 +31,8 @@
       cursor-click-to-move = true;
       mouse-hide-while-typing = true;
 
-      background-opacity = 0.8;
-      background-opacity-cells = true;
+      # Opaque: translucency lets the wallpaper light OLED pixels behind text.
+      background-opacity = 1.0;
       window-padding-x = 15;
       window-padding-y = 15;
       window-padding-balance = true;
