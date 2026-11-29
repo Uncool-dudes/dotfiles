@@ -356,6 +356,34 @@
             "@hypothesi/tauri-mcp-server@0.13.2"
           ]
         }
+        # Design notes the user takes with the Agentation toolbar in the app. Its
+        # HTTP side listens on localhost:4747, where the app's toolbar posts.
+        agentation: {
+          type: stdio
+          command: pnpm
+          args: [
+            dlx
+            "agentation-mcp@1.3.2"
+            server
+          ]
+        }
+        # The front end alone in WebKit, on demo mail (`pnpm dev:browser`, port 1430).
+        # Its WebKit build follows the pinned version: after a bump, run
+        # `pnpm dlx playwright@<its playwright version> install webkit`.
+        playwright: {
+          type: stdio
+          command: pnpm
+          args: [
+            dlx
+            "@playwright/mcp@0.0.86"
+            "--browser"
+            webkit
+            "--headless"
+            "--isolated"
+            "--viewport-size"
+            "1280x800"
+          ]
+        }
       }
     }
 
