@@ -11,6 +11,7 @@
     ffmpeg
     imagemagick
     vips
+    libwebp
     _7zz
     glow
     bash

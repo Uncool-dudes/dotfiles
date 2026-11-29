@@ -5,6 +5,8 @@
     bandwhich
     hyprlauncher
     qview
+    # towebp/webpq/tohevc trash originals; macOS ships /usr/bin/trash.
+    trash-cli
     wireplumber
   ];
 }
