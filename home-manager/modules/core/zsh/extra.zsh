@@ -167,10 +167,6 @@ bindkey -M vicmd '\es' sesh-sessions
 bindkey -M viins '\es' sesh-sessions
 
 # ── Postgres / AlloyDB ───────────────────────────────────────────
-# ssh tunnel to AlloyDB (127.0.0.1:5432, LocalForward in ssh.nix); tunnel
-# handles reconnects and waits for the port to bind.
-alias alloydb='tunnel alloydb'
-
 function pgc() {
   local svc="$1" db="$2"
   local user
