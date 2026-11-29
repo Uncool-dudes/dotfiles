@@ -10,8 +10,8 @@
   "prod_ddl" "op://Ratch/Alloy DB prod_ddl/password"
   "prod_dml" "op://Ratch/Alloy DB prod_dml/password"
   "alloy_read" "op://Ratch/Alloy DB alloy read/password"
+  "prod_read" "op://Ratch/Alloy DB prod read only/password"
 -}}
-{{/* prod_read: add once "Alloy DB prod read only" exists in 1Password */}}
 {{- range $user, $ref := $users }}
 {{- $pass := onepasswordRead $ref }}
 localhost:5432:*:{{ $user }}:{{ $pass }}
