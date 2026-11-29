@@ -56,17 +56,22 @@ zstyle ':fzf-tab:*' fzf-flags --height=40% --layout=reverse --border
 
 # ── Functions ────────────────────────────────────────────────────
 function gcd() { cd "$(ghq list --full-path | fzf --height 40%)" }
-# ghq has no post-clone hook, so new repos get registered for background
-# `git maintenance` here. See git.nix for why the list lives in maintenance.inc.
-function ghq-maintenance-sync() {
+# ghq has no post-clone hook, so new repos get registered here: for background
+# `git maintenance` (see git.nix for why the list lives in maintenance.inc) and
+# in zoxide. Repos zoxide already knows are skipped, since `zoxide add` bumps
+# the score and would skew frecency on every re-run.
+function ghq-register() {
   local repo
+  local -A known
+  for repo in ${(f)"$(zoxide query --list 2>/dev/null)"}; do known[$repo]=1; done
   for repo in $(command ghq list --full-path); do
     git -C "$repo" maintenance register --config-file ~/.config/git/maintenance.inc 2>/dev/null
+    (( ${+known[$repo]} )) || zoxide add -- "$repo"
   done
 }
 function ghq() {
   command ghq "$@" || return
-  [[ $1 == (get|create) ]] && ghq-maintenance-sync
+  [[ $1 == (get|create) ]] && ghq-register
   return 0
 }
 function y() {
