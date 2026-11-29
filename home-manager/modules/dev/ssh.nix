@@ -135,15 +135,22 @@
 
       # Throwaway Debian test VM for ratchio/deploy (Spot; IP can change after a reclaim).
       "test1" = {
-        HostName = "34.93.202.220";
+        HostName = "34.14.162.237";
         User = "ananth";
         IdentityFile = "~/.ssh/work.pub";
       };
 
       # Same VM as the Jenkins deploy user: the forced command runs, never a shell.
       "test1-deploy" = {
-        HostName = "34.93.202.220";
+        HostName = "34.14.162.237";
         User = "deploy";
+        IdentityFile = "~/.ssh/work.pub";
+      };
+
+      # Same VM by bare IP: Ansible (ratchio/deploy inventory) connects to ansible_host, which
+      # never matches the test1 alias, and IdentitiesOnly then leaves it with no key.
+      "34.14.162.237" = {
+        User = "ananth";
         IdentityFile = "~/.ssh/work.pub";
       };
 
