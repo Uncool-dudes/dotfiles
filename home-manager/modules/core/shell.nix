@@ -15,6 +15,9 @@
     GHQ_ROOT = "${config.home.homeDirectory}/projects";
     DISABLE_AUTOUPDATER = "1";
     DO_NOT_TRACK = "1";
+    # Read by claude-mem's hooks. Its worker strips CLAUDE_MEM_* from its env,
+    # so the durable off switch is "enabled": false in ~/.claude-mem/telemetry.json.
+    CLAUDE_MEM_TELEMETRY = "0";
     DOCKER_CLI_HINTS = "false";
     DOCKER_SCAN_SUGGEST = "false";
     PS4 = "+%N:%i> ";
