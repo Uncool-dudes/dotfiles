@@ -14,7 +14,6 @@
         draft = "pr create --draft --fill";
         prs = "pr list --author @me";
         ready = "pr ready";
-        approve = "pr review --approve";
         approve-tushar = "!GH_TOKEN=$(op read 'op://Ratch/Tushar PAT Token/credential') gh pr review --approve \"$@\"";
         reviewer = "pr edit --add-reviewer";
       };
@@ -23,6 +22,61 @@
       pkgs.gh-poi
       pkgs.gh-markdown-preview
       pkgs.gh-stack
+
+      # Approve from any directory: a PR URL or owner/repo#N, or no args to pick
+      # from open PRs (not yours, not yet reviewed by you) across your account
+      # and orgs. The search takes ~3s, so the picker opens on the last result
+      # set and swaps in fresh results when they land.
+      (pkgs.writeShellApplication {
+        name = "gh-approve";
+        derivationArgs.pname = "gh-approve";
+        runtimeInputs = [
+          pkgs.gh
+          pkgs.fzf
+        ];
+        text = ''
+          cache=''${XDG_CACHE_HOME:-$HOME/.cache}/gh-approve.tsv
+
+          if [ "''${1:-}" = __fetch ]; then
+            owners=()
+            while read -r o; do owners+=(--owner "$o"); done \
+              < <(gh api user --jq .login; gh api user/orgs --jq '.[].login')
+            mkdir -p "$(dirname "$cache")"
+            # Offline or rate-limited: keep showing the stale list, not an empty one.
+            if gh search prs --state=open "''${owners[@]}" --limit 200 \
+                --json url,number,title,repository,author \
+                --jq '.[] | [.url, "\(.repository.nameWithOwner)#\(.number)", .author.login, .title] | @tsv' \
+                -- -author:@me -reviewed-by:@me >"$cache.tmp"; then
+              mv "$cache.tmp" "$cache"
+            fi
+            cat "$cache"
+            exit
+          fi
+
+          if [ $# -gt 0 ]; then
+            if [[ $1 =~ ^([^/#]+/[^#]+)#([0-9]+)$ ]]; then
+              set -- "''${BASH_REMATCH[2]}" -R "''${BASH_REMATCH[1]}" "''${@:2}"
+            fi
+            exec gh pr review --approve "$@"
+          fi
+
+          [ -f "$cache" ] || : >"$cache"
+          # fzf exits non-zero on Esc; that's a cancel, not an error.
+          picked=$(fzf --multi --delimiter='\t' --with-nth=2.. \
+              --header 'tab: multi-select, enter: approve' \
+              --bind "start:reload($0 __fetch)" \
+              --preview 'gh pr view {1}; echo; gh pr diff {1} --name-only' \
+              <"$cache" | cut -f1) || exit 0
+
+          while read -r url; do
+            gh pr review "$url" --approve &
+          done <<<"$picked"
+          wait
+          # Approved PRs stay open; drop them so the next instant view is right.
+          grep -vFf <(printf '%s\n' "$picked") "$cache" >"$cache.tmp" || true
+          mv "$cache.tmp" "$cache"
+        '';
+      })
 
       (pkgs.writeShellApplication {
         name = "gh-delete-repo";
