@@ -57,6 +57,7 @@
       "rcmd"
       "soulver"
       "superhuman"
+      "swift-quit"
       "tg-pro"
       "thelowtechguys-cling"
       "ti-connect-ce"
