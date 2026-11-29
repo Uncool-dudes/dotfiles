@@ -1,0 +1,24 @@
+#compdef tunnel
+
+_tunnel() {
+  local state=${XDG_STATE_HOME:-$HOME/.local/state}/tunnel
+  local -a open=("$state"/*.desc(N:t:r))
+
+  if (( CURRENT == 2 )); then
+    # Concrete Host aliases only: patterns (*, ?, !) aren't hosts you can reach.
+    local -a hosts=(${(f)"$(awk 'tolower($1)=="host"{for(i=2;i<=NF;i++) if ($i !~ /[*?!]/) print $i}' ~/.ssh/config 2>/dev/null)"})
+    local -a cmds=('ls:list tunnels' 'off:close tunnels')
+    _describe 'command' cmds
+    _describe 'host' hosts
+    return
+  fi
+
+  if [[ $words[2] == off ]]; then
+    case $CURRENT in
+      3) local -a ohosts=(${(u)open%_*}); _describe 'open tunnel host' ohosts ;;
+      4) local -a oports=(${${(M)open:#${words[3]}_*}##*_}); _describe 'local port' oports ;;
+    esac
+  fi
+}
+
+_tunnel "$@"

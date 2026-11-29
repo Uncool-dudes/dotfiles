@@ -16,6 +16,10 @@ in
     (batchScript "webpq")
     (batchScript "tohevc")
     (pkgs.writeScriptBin "wt" (builtins.readFile ./scripts/wt.zsh))
-    (pkgs.writeScriptBin "tunnel" (builtins.readFile ./scripts/tunnel.zsh))
+    # Completion rides along in site-functions, which home-manager puts on fpath.
+    (pkgs.runCommand "tunnel" { } ''
+      install -Dm755 ${./scripts/tunnel.zsh} $out/bin/tunnel
+      install -Dm644 ${./scripts/_tunnel} $out/share/zsh/site-functions/_tunnel
+    '')
   ];
 }

@@ -1,65 +1,123 @@
 #!/usr/bin/env zsh
-# Background SSH port forwards, one control socket each so they can be listed
-# and closed by name instead of hunting PIDs.
-#   tunnel <host> <port> [local-port]   forward localhost:<local-port> to <host>'s 127.0.0.1:<port>
-#   tunnel ls                           list open tunnels
-#   tunnel off [<host> [<port>]]        close matching tunnels (all by default)
+# Background SSH port forwards that reconnect after sleep or network changes.
+#   tunnel <host>                        the host's LocalForward lines from ssh config
+#   tunnel <host> [lport:][rhost:]rport  localhost:lport -> rhost:rport, as reached from host
+#                                        (rhost defaults to host itself, lport to rport)
+#   tunnel ls                            list tunnels and whether each is bound
+#   tunnel off [<host> [<lport>]]        close matching tunnels (all by default)
 set -euo pipefail
 
 state=${XDG_STATE_HOME:-$HOME/.local/state}/tunnel
 mkdir -p -m 700 "$state"
 
-# Socket names encode host and ports: <host>_<local>_<remote>.sock. Split
-# from the right, since a host alias may itself contain _.
-parse() {
-  local n=${${1:t}%.sock}
-  host=${n%_*_*}
-  lport=${${n#${host}_}%_*}
-  rport=${n##*_}
-}
+# One tunnel per <host>_<first local port>, as files beside each other:
+# .pid (autossh, written by it), .ports, .desc, .log.
+die() { print -u2 -- "tunnel: $1"; exit 1 }
+bound() { lsof -nP -iTCP:"$1" -sTCP:LISTEN >/dev/null 2>&1 }
+alive() { [[ -f $1.pid ]] && kill -0 "$(<$1.pid)" 2>/dev/null }
+forget() { rm -f "$1".{pid,ports,desc,log} }
 
 case "${1:-}" in
   ""|-h|--help)
-    sed -n '2,6s/^# \{0,1\}//p' "$0"
+    sed -n '2,7s/^# \{0,1\}//p' "$0"
     exit 0
     ;;
   ls)
-    for s in "$state"/*.sock(N); do
-      parse "$s"
-      if ssh -S "$s" -O check "$host" 2>/dev/null; then
-        print -r -- "${host}  localhost:${lport} -> ${rport}"
-      else
-        rm -f "$s"
-      fi
+    for d in "$state"/*.desc(N); do
+      base=${d%.desc}
+      alive "$base" || { forget "$base"; continue; }
+      st=up
+      for port in $(<$base.ports); do bound "$port" || st=reconnecting; done
+      print -r -- "$(<$d)  [${st}]"
     done
     exit 0
     ;;
   off)
-    for s in "$state"/*.sock(N); do
-      parse "$s"
-      [[ -n "${2:-}" && "$host" != "$2" ]] && continue
-      [[ -n "${3:-}" && "$rport" != "$3" ]] && continue
-      ssh -S "$s" -O exit "$host" 2>/dev/null || true
-      rm -f "$s"
-      print -r -- "closed ${host} localhost:${lport} -> ${rport}"
+    for d in "$state"/*.desc(N); do
+      base=${d%.desc} name=${${d:t}%.desc}
+      [[ -n "${2:-}" && "${name%_*}" != "$2" ]] && continue
+      [[ -n "${3:-}" && "${name##*_}" != "$3" ]] && continue
+      # autossh kills its ssh child on TERM.
+      alive "$base" && kill "$(<$base.pid)"
+      print -r -- "closed: $(<$d)"
+      forget "$base"
     done
     exit 0
     ;;
 esac
 
 host=$1
-rport=${2:?usage: tunnel <host> <port> [local-port]}
-lport=${3:-$rport}
-sock="$state/${host}_${lport}_${rport}.sock"
-
-if [[ -S "$sock" ]] && ssh -S "$sock" -O check "$host" 2>/dev/null; then
-  print -r -- "already open: localhost:${lport} -> ${host}:${rport}"
-  exit 0
+spec=${2:-}
+fwd=()
+ports=()
+if [[ -z $spec ]]; then
+  # ssh applies the host's LocalForward itself; only the ports are needed here,
+  # to wait for them to bind. ssh -G prints "localforward [127.0.0.1]:5432 [10.8.87.2]:5432".
+  for lf in ${(f)"$(ssh -G "$host" 2>/dev/null | awk '$1=="localforward"{print $2}')"}; do
+    ports+=(${${lf##*:}//[\[\]]/})
+  done
+  (( ${#ports} )) || die "no LocalForward for ${host} in ssh config; give a port"
+  desc="${host}  localhost:${(j:,:)ports} (ssh config)"
+else
+  parts=(${(s.:.)spec})
+  case ${#parts} in
+    1) lport=$parts[1] rhost=127.0.0.1 rport=$parts[1] ;;
+    2) if [[ $parts[1] == <-> ]]; then
+         lport=$parts[1] rhost=127.0.0.1 rport=$parts[2]
+       else
+         lport=$parts[2] rhost=$parts[1] rport=$parts[2]
+       fi ;;
+    3) lport=$parts[1] rhost=$parts[2] rport=$parts[3] ;;
+    *) die "bad forward: ${spec}" ;;
+  esac
+  [[ $lport == <-> && $rport == <-> ]] || die "bad forward: ${spec}"
+  ports=($lport)
+  fwd=(-L "127.0.0.1:${lport}:${rhost}:${rport}")
+  [[ $rhost == 127.0.0.1 ]] && target="${host}:${rport}" || target="${rhost}:${rport} via ${host}"
+  desc="localhost:${lport} -> ${target}"
 fi
 
-# ExitOnForwardFailure: fail now if the local port is taken, rather than
-# backgrounding a master that forwards nothing.
-ssh -f -N -M -S "$sock" \
-  -o ExitOnForwardFailure=yes -o ServerAliveInterval=30 \
-  -L "127.0.0.1:${lport}:127.0.0.1:${rport}" "$host"
-print -r -- "open: http://localhost:${lport} -> ${host}:${rport}  (tunnel off ${host} ${rport})"
+base="$state/${host}_${ports[1]}"
+if alive "$base"; then
+  print -r -- "already open: $(<$base.desc)"
+  exit 0
+fi
+for port in "${ports[@]}"; do
+  bound "$port" && die "localhost:${port} is already in use: $(lsof -nP -iTCP:"$port" -sTCP:LISTEN | awk 'NR==2{print $1" pid "$2}')"
+done
+print -r -- "$desc" >|"$base.desc"
+print -r -- "${ports[*]}" >|"$base.ports"
+
+# Not autossh -f: it forces AUTOSSH_GATETIME=0, so a failing first connect
+# retries forever in silence. GATETIME=30 gives up instead if ssh dies within
+# 30s of starting; after that autossh restarts it on every drop.
+# ControlMaster=no: a shared master keeps the forward bound after the tunnel's
+# ssh exits, so autossh restarts fail with "Address already in use", and
+# ControlPersist would close the master on its own timer.
+# BatchMode: nothing can answer a prompt in the background.
+AUTOSSH_GATETIME=30 AUTOSSH_PIDFILE="$base.pid" autossh -M 0 -N \
+  -o BatchMode=yes -o ExitOnForwardFailure=yes -o ConnectTimeout=10 \
+  -o ServerAliveInterval=15 -o ServerAliveCountMax=3 \
+  -o ControlMaster=no -o ControlPath=none \
+  "${fwd[@]}" "$host" >|"$base.log" 2>&1 </dev/null &!
+pid=$!
+
+for _ in {1..30}; do
+  up=true
+  for port in "${ports[@]}"; do bound "$port" || up=false; done
+  if $up; then
+    print -r -- "open: ${desc}  (tunnel off ${host} ${ports[1]})"
+    exit 0
+  fi
+  kill -0 $pid 2>/dev/null || break
+  sleep 0.5
+done
+
+if kill $pid 2>/dev/null; then
+  print -u2 -- "tunnel: ${host} not up after 15s"
+else
+  print -u2 -- "tunnel: ${host} failed to connect"
+fi
+tail -n 5 "$base.log" >&2
+forget "$base"
+exit 1
