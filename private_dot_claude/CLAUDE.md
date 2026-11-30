@@ -53,7 +53,7 @@ Also:
 - `watchexec` over `watch` — `watchexec -e go -- go test ./...`
 - `glow` markdown — `glow README.md`
 - `bandwhich` network by process — `sudo bandwhich`
-- `hl` log files — `hl <file>`, `cmd | hl`
+- `lnav` log files - `lnav <file>` (TUI); headless SQL for agents: `lnav -n -c ';SELECT log_level, count(*) FROM all_logs GROUP BY log_level' <file>`
 - `dive` docker images — `dive <image>`
 - `grex` generate regex — `grex example1 example2`
 - `witr` process inspector — `witr <name>` (substring), `witr -x <name>` (exact), `witr -p <pid>`, `witr -o <port>`, `witr -f <file>`, `witr -c <container>`; flags repeatable/mixable. `-s` ancestry, `-t` tree, `--env` env vars, `--verbose` extended, `--json` machine output. No args = TUI (`-i` force TUI). Searches Docker/Podman/K8s/LXC with `-c`.

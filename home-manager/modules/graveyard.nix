@@ -7,7 +7,6 @@
 # gitlogue   - unclear what it does / never used
 # hadolint   - Dockerfile linter, zero usage
 # act        - forgot what it did, zero usage
-# lnav       - duplicate of hl-log-viewer
 # oha        - load-test tool, zero usage
 # whosthere  - zero usage
 # tig        - git TUI, redundant with lazygit
