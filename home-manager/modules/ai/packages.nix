@@ -2,7 +2,6 @@
   home.packages = with pkgs; [
     abtop
     inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.skills
-    inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.mcporter
     # NOTE: patches bar chars in compiled bundle by literal string match - upstream
     # bundle rewrite can silently break this substitution.
     (inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.ccstatusline.overrideAttrs (old: {
