@@ -3,6 +3,17 @@
   "lines": [
     [
       {
+        "id": "ctx-tokens",
+        "type": "context-length",
+        "color": "hex:42be65",
+        "rawValue": true
+      },
+      {
+        "id": "ctx-tokens-sep",
+        "type": "separator",
+        "character": " "
+      },
+      {
         "id": "1313703f-b756-43c1-8b41-3fb535aa263e",
         "type": "context-percentage-usable",
         "color": "hex:42be65",
