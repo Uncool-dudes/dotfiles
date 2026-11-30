@@ -119,10 +119,6 @@
     "type": "command",
     "command": "ccstatusline"
   },
-  "enabledPlugins": {
-    "gopls-lsp@claude-plugins-official": true,
-    "rust-analyzer-lsp@claude-plugins-official": true
-  },
   "effortLevel": "medium",
   "modelSettings": {
     "claude-sonnet-5": {

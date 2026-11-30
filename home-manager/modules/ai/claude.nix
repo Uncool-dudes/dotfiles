@@ -19,15 +19,18 @@ in
     # Skills are not declared here: loadout owns them, from the library built
     # in skill-library.nix.
 
-    # Without this, settings.json's enabledPlugins references to
-    # gopls-lsp@claude-plugins-official / rust-analyzer-lsp@claude-plugins-official
-    # dangle after a config wipe - the marketplace registration itself was only
-    # ever imperative state in ~/.claude/plugins/known_marketplaces.json.
+    # Registered so /plugin can browse and install from it; the plugins below
+    # are installed from the same pinned input.
     marketplaces = {
       claude-plugins-official = inputs.claude-plugins-official;
     };
 
     plugins = {
+      # LSP plugins give the main session and subagents the built-in LSP tool.
+      # Declared here because enabledPlugins alone never installs them.
+      gopls-lsp = "${inputs.claude-plugins-official}/plugins/gopls-lsp";
+      rust-analyzer-lsp = "${inputs.claude-plugins-official}/plugins/rust-analyzer-lsp";
+
       # Command-only plugin (no SKILL.md), so it cannot live in the loadout
       # library, which indexes skills.
       insecure-defaults = "${sources.trailofbits}/plugins/insecure-defaults";
