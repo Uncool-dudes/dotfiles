@@ -35,6 +35,20 @@ managed_worktrees() {
   '
 }
 
+# Untracked per-machine files a fresh worktree lacks: git worktree add only
+# checks out tracked files. Tracked copies already in the target win.
+LOCAL_FILES=(.envrc .claude/settings.local.json)
+
+copy_local_files() {
+  local src="$1" dst="$2" f
+  for f in "${LOCAL_FILES[@]}"; do
+    [[ -f "$src/$f" && ! -e "$dst/$f" ]] || continue
+    mkdir -p "$(dirname "$dst/$f")"
+    cp "$src/$f" "$dst/$f"
+    gum log -l info "copied $f"
+  done
+}
+
 cmd_add() {
   local name="${1:-}" base="${2:-}"
   [[ -n "$name" ]] || usage
@@ -57,6 +71,7 @@ cmd_add() {
     gum log -l info "branch '$name' doesn't exist - creating from '$base'"
     git worktree add -b "$name" "$target" "$base"
   fi
+  copy_local_files "$(repo_root)" "$target"
   (( $+commands[zoxide] )) && zoxide add "$target"
 
   # machine-parsed by the `worktree` Claude skill - keep as plain stdout, not gum.
