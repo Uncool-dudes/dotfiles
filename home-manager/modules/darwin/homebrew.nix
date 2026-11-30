@@ -11,6 +11,8 @@
 
     brews = [
       "blueutil"
+      # Tauri's iOS builds install their Swift dependencies with it.
+      "cocoapods"
       # Brew over nixpkgs: `cloudflared service install` writes its own binary
       # path into a launchd plist, so keep it at a fixed /opt/homebrew path.
       "cloudflared"
@@ -70,6 +72,8 @@
       "1Password for Safari" = 1569813296;
       "Keka" = 470158793;
       "WhatsApp" = 310633997;
+      # Full Xcode, not just the Command Line Tools: the iOS SDK and simulator, for Tauri mobile builds.
+      "Xcode" = 497799835;
       # Paid: buy once in the App Store; mas can only install apps already owned.
       "SponsorBlock for Safari" = 1573461917;
       "uBlock Origin Lite" = 6745342698;
