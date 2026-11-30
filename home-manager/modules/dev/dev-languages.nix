@@ -105,6 +105,8 @@
   home.packages = with pkgs; [
     fnm
     golangci-lint
+    # Backs both the gopls-lsp Claude plugin and loadout's `go` profile MCP server.
+    gopls
     rustup
     sccache
     # nixpkgs' Rust hook forbids vendored libgit2, and convco's git2 wants the
@@ -121,6 +123,7 @@
     lefthook
     ghq
     ast-grep
+    shellcheck
     just
     tilt
     procs
