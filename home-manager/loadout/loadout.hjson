@@ -17,38 +17,6 @@
   #   model = auto-trigger only, hidden from the / menu
   #   both  = as the author wrote it (the default)
   invocation: {
-    # --- caveman: mode and methodology skills, adopted from context ---
-    caveman/caveman: model
-    caveman/caveman-review: model
-    caveman/cavecrew: model
-    caveman/caveman-explore: model
-    caveman/investigate-first: model
-    caveman/lean-build: model
-    caveman/migration: model
-    caveman/safe-refactor: model
-    caveman/surgical-patch: model
-    caveman/verify-and-stop: model
-
-    # --- claude-mem: explicit actions are slash commands only ---
-    claude-mem/mem-search: model
-    claude-mem/smart-explore: model
-    claude-mem/make-plan: model
-    claude-mem/agent-cost-report: user
-    claude-mem/babysit: user
-    claude-mem/ccs-align: user
-    claude-mem/cloud-sync: user
-    claude-mem/design-is: user
-    claude-mem/do: user
-    claude-mem/handoff: user
-    claude-mem/how-it-works: user
-    claude-mem/knowledge-agent: user
-    claude-mem/mode-creator: user
-    claude-mem/oh-my-issues: user
-    claude-mem/screenpipe: user
-    claude-mem/standup: user
-    claude-mem/timeline-report: user
-    claude-mem/what-the: user
-
     # --- prose polish: runs only when asked ---
     blader/humanizer: user
     overkill/overkill: user
@@ -121,11 +89,6 @@
         mattpocock/research
         blader/humanizer
         overkill/overkill
-        caveman/caveman
-        caveman/caveman-compress
-        claude-mem/mem-search
-        claude-mem/make-plan
-        claude-mem/handoff
       ]
     }
 
@@ -142,44 +105,13 @@
         mattpocock/to-spec
         mattpocock/to-tickets
         obra/test-driven-development
-        caveman/cavecrew
-        caveman/investigate-first
-        caveman/safe-refactor
-        caveman/surgical-patch
-        caveman/verify-and-stop
-        claude-mem/smart-explore
-        claude-mem/do
       ]
     }
 
     # Situational methods, opt in with --profile.
     methods: {
       skills: [
-        caveman/lean-build
-        caveman/migration
-        claude-mem/learn-codebase
-        claude-mem/pathfinder
         mattpocock/improve-codebase-architecture
-      ]
-    }
-
-    # claude-mem utilities, opt in with --profile.
-    mem-tools: {
-      skills: [
-        claude-mem/agent-cost-report
-        claude-mem/babysit
-        claude-mem/ccs-align
-        claude-mem/cloud-sync
-        claude-mem/design-is
-        claude-mem/how-it-works
-        claude-mem/knowledge-agent
-        claude-mem/mode-creator
-        claude-mem/oh-my-issues
-        claude-mem/screenpipe
-        claude-mem/standup
-        claude-mem/timeline-report
-        claude-mem/weekly-digests
-        claude-mem/what-the
       ]
     }
 

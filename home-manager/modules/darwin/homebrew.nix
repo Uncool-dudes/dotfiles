@@ -15,7 +15,6 @@
       # path into a launchd plist, so keep it at a fixed /opt/homebrew path.
       "cloudflared"
       "mole"
-      "rtk"
     ];
 
     casks = [

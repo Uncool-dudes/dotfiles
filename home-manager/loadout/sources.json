@@ -31,20 +31,6 @@
     "path": "claude-directory/skills",
     "pinned": true
   },
-  "caveman": {
-    "owner": "JuliusBrussee",
-    "repo": "caveman",
-    "rev": "bad48a0e1df55e05e3f52249afa35ecc1909ee76",
-    "hash": "sha256-G2i54t+5fFCRI3lXP6fXV9oPWwIKklmx6F3EfrqntBY=",
-    "path": "skills"
-  },
-  "claude-mem": {
-    "owner": "thedotmack",
-    "repo": "claude-mem",
-    "rev": "b85cd123daf8e5bd59edb2d1c7b98e0bba28b3a0",
-    "hash": "sha256-Gily9VzCtRT1+t2Z1pKLLR8WoW0EPX/250vBmLY/iZE=",
-    "path": "plugin/skills"
-  },
   "google": {
     "owner": "google",
     "repo": "skills",
