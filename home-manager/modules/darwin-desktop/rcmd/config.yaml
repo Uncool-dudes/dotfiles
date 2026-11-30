@@ -50,8 +50,8 @@ appSwitcher:
   appSwitcherOSDDelay: 200
   adaptiveFollowupGraceMs: 150
   appSwitcherFeatures: [runningApps, launchableApps]
-  switcherScreenPlacement: {position: bottom, offsetX: 0, offsetY: 0}
-  osdSize: {width: 570, height: 510}
+  switcherScreenPlacement: {position: bottomRight, offsetX: 0, offsetY: 0}
+  osdSize: {width: 360, height: 680}
   actionKeys: {hideKey: minus, actionKey: equal, exposeKey: period, enableHideAndActionKeys: true}
   hideOnlyFocusedAppOnMinus: false
   appSort: name
@@ -59,26 +59,27 @@ appSwitcher:
 
 windowSwitcher:
   windowSwitcherOSDDelay: 200
-  windowSwitcherAppearance: clean
+  windowSwitcherAppearance: comfortable
   osdLook:
-    density: compact
+    density: comfortable
     backgroundStyle:
       glass: {opacity: 0}
     accentColor: system
     foregroundColor: adaptive
     keycapColor: adaptive
-    keycapStyle: plaintext
-    searchBarStyle: clean
+    keycapStyle: badge
+    searchBarStyle: glassy
     cornerRadius: 14
     appIconSize: 30
     iconStyle: native
     fontStyle: rounded
     focusStyle: bar
-    rowSeparationStyle: dividers
+    rowSeparationStyle: filled
+  activeThemeID: companion
   windowSwitcherFeatures: [windows]
   windowSwitcherDimFocused: false
   windowSwitcherPlacement: {mirrorAppSwitcher: true}
-  osdSize: {width: 800, height: 650}
+  osdSize: {width: 800, height: 680}
   actionKeys: {windowMinimizeKey: minus, windowAssignKey: equal, enableWindowMinimizeAndAssignKeys: true}
   minimizeOnlyFocusedWindowOnMinus: true
 
