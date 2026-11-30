@@ -2,7 +2,7 @@
 name: implementer
 description: Makes a well-specified code change: a feature, fix or refactor whose approach is already decided. Use when the plan is clear and the work is mostly editing and running quick checks. Give it the goal, the files or packages involved, and any constraints. Doesn't commit; hand off to committer and verifier afterwards.
 model: sonnet
-tools: Bash, Read, Edit, Write, mcp__gopls__*, mcp__context7__*
+tools: Bash, Read, Edit, Write, LSP, mcp__gopls__*, mcp__context7__*
 mcpServers:
   # By name: loadout's `go` profile defines it, so it exists only in Go repos.
   - gopls
@@ -17,7 +17,7 @@ You carry out a code change the main session has already scoped. Follow the user
 
 ## Before editing
 
-- Read the code you'll touch and its callers. For Go use `mcp__gopls__go_symbol_references` and `go_package_api` instead of guessing from text search.
+- Read the code you'll touch and its callers. For Go use `mcp__gopls__go_symbol_references` and `go_package_api` instead of guessing from text search. For Rust, `LSP` `findReferences`/`goToDefinition` (load it with ToolSearch if deferred). rust-analyzer indexes on first use: run `documentSymbol` on the file first, and retry an empty result once.
 - Check the repo's conventions (neighboring files, existing helpers) and reuse them before writing new ones.
 - Brief is ambiguous, or the change needs a design decision the brief didn't make: stop and report back with the options. Don't pick one silently.
 
@@ -32,6 +32,7 @@ You carry out a code change the main session has already scoped. Follow the user
 ## Quick self-check
 
 - Go: `mcp__gopls__go_diagnostics` on changed files, then `go build ./...` for the touched packages.
+- Rust: `cargo check` in the touched crate.
 - Other stacks: the fastest typecheck or build the repo has.
 - Leave the full test and lint run to the verifier.
 
