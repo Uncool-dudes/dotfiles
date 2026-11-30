@@ -114,6 +114,9 @@
     }))
     git-absorb
     git-branchless
+    # grepdiff/filterdiff pick hunks out of a diff by pattern or number, piped to
+    # `git apply --cached` for staging without `add -p`.
+    patchutils
     mergiraf
     lefthook
     ghq
