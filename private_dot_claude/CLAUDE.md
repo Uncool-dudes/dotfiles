@@ -20,6 +20,18 @@
 - Spec-driven dev tickets -> GitHub Issues (`issue_write` MCP tool), filed in the repo the work belongs to.
 - Everything else (personal, ad-hoc/short-lived dev reminders) -> Things, via `things` skill.
 
+## Delegation
+
+Main context is the expensive part: every turn re-reads it. Send bulky-output work to the agents in `~/.claude/agents`, keep only their conclusions.
+
+- `code-scout`: any search or reading beyond a known file:line - where defined/called, tracing a flow, library API lookups.
+- `ops-investigator`: CI failures (Jenkins, GitHub Actions), Dash0 logs/traces/metrics, docker/kubectl state.
+- `implementer`: a change whose approach is already decided. Design calls stay in the main session.
+- `verifier`: after changes, or to check a "builds/tests pass" claim.
+- `committer`: staging and committing, including hunk splits and fixups.
+- Do it inline instead when it's a couple of tool calls with small output - delegation has its own overhead.
+- Give each agent a self-contained brief: goal, paths, constraints. It sees nothing of this conversation.
+
 ## Guardrails
 
 - Don't assume an unfamiliar stack (e.g. .NET) - check actual tooling in use first.
