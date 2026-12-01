@@ -25,6 +25,7 @@ Main context is the expensive part: every turn re-reads it. Default to delegatin
 
 - `code-scout`: any search or reading beyond a known file:line - where defined/called, tracing a flow, library API lookups.
 - `ops-investigator`: CI failures (Jenkins, GitHub Actions), Dash0 logs/traces/metrics, docker/kubectl state.
+- `db-investigator`: Postgres schema, query plans, index advice, health checks via read-only (-ro) pg services; staging by default, prod when asked.
 - `verifier`: after changes, or to check a "builds/tests pass" claim.
 - `implementer`: a change whose approach is already decided. Design calls stay in the main session.
 - `committer`: staging and committing, including hunk splits and fixups.
