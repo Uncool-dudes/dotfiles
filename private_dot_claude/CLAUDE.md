@@ -47,6 +47,7 @@ Modern CLI over standard:
 - `dust` over `du` — `dust`, `dust -d 2`
 - `duf` over `df` — `duf`
 - `procs` over `ps` — `procs <name>`
+- `ast-grep` for structural search/rewrite — `ast-grep -p 'foo($A)' -l go`, `-r '<rewrite>'` (dry run, then `-U`)
 - `sd` over `sed` — `sd 'old' 'new' file`
 - `xh` over `curl`/`wget` — `xh GET url`, `xh POST url key=val`
 - `jq` for JSON — pretty-print with `jq .`
