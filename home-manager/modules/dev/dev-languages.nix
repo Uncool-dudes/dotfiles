@@ -111,6 +111,9 @@
     # rustup's rust-analyzer proxy exits 1 under the minimal profile, which
     # breaks the rust-analyzer-lsp Claude plugin. hiPrio wins the bin/ collision.
     (lib.hiPrio rust-analyzer)
+    # Servers for the vtsls / svelte-lsp Claude plugins (claude.nix).
+    vtsls
+    svelte-language-server
     sccache
     # nixpkgs' Rust hook forbids vendored libgit2, and convco's git2 wants the
     # SHA-256 build, which plain libgit2 lacks. Drop once nixpkgs adds it.
