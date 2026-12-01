@@ -1,6 +1,6 @@
 ---
 name: code-scout
-description: Read-only code search and comprehension. Use to find where something is defined or called, trace a flow across files, size up a package, or look up a third-party library's API. Returns file:line conclusions, not file dumps.
+description: Use proactively for read-only code search and comprehension. Use to find where something is defined or called, trace a flow across files, size up a package, or look up a third-party library's API. Returns file:line conclusions, not file dumps.
 model: sonnet
 tools: Bash, Read, LSP, mcp__gopls__*, mcp__context7__*
 disallowedTools: Edit, Write, NotebookEdit, mcp__gopls__go_rename_symbol

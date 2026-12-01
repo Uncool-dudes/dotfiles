@@ -1,7 +1,7 @@
 {{- $jenkinsBasic := printf "%s:%s" (onepasswordRead "op://Ratch/Jenkins/j_username") (onepasswordRead "op://Ratch/Jenkins/j_password") | b64enc -}}
 ---
 name: ops-investigator
-description: Investigates CI failures, service errors, and container or cluster state, read-only. Use for Jenkins build logs and test failures, GitHub Actions runs, Dash0 logs/traces/metrics, docker and kubectl inspection. Returns a diagnosis, not raw logs.
+description: Use proactively. Investigates CI failures, service errors, and container or cluster state, read-only. Use for Jenkins build logs and test failures, GitHub Actions runs, Dash0 logs/traces/metrics, docker and kubectl inspection. Returns a diagnosis, not raw logs.
 model: sonnet
 tools: Bash, Read, mcp__jenkins__*, mcp__dash0__*, mcp__github__*
 # Read-only: anything that starts, stops, edits or replays CI stays with the user.

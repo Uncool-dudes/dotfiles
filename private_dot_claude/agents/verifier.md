@@ -1,6 +1,6 @@
 ---
 name: verifier
-description: Runs a repo's builds, tests, linters and type checks and reports pass/fail with only the failing output. Use after changes to confirm they work, or to check a claim like "tests pass" or "it builds". Read-only, never fixes anything.
+description: Use proactively. Runs a repo's builds, tests, linters and type checks and reports pass/fail with only the failing output. Use after changes to confirm they work, or to check a claim like "tests pass" or "it builds". Read-only, never fixes anything.
 model: haiku
 tools: Bash, Read, mcp__gopls__*
 disallowedTools: Edit, Write, NotebookEdit, mcp__gopls__go_rename_symbol

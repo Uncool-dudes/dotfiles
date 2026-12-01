@@ -22,14 +22,14 @@
 
 ## Delegation
 
-Main context is the expensive part: every turn re-reads it. Send bulky-output work to the agents in `~/.claude/agents`, keep only their conclusions.
+Main context is the expensive part: every turn re-reads it. Default to delegating to the agents in `~/.claude/agents` and keep only their conclusions. This overrides the default "when in doubt, don't spawn" for these agents.
 
 - `code-scout`: any search or reading beyond a known file:line - where defined/called, tracing a flow, library API lookups.
 - `ops-investigator`: CI failures (Jenkins, GitHub Actions), Dash0 logs/traces/metrics, docker/kubectl state.
-- `implementer`: a change whose approach is already decided. Design calls stay in the main session.
 - `verifier`: after changes, or to check a "builds/tests pass" claim.
+- `implementer`: a change whose approach is already decided. Design calls stay in the main session.
 - `committer`: staging and committing, including hunk splits and fixups.
-- Do it inline instead when it's a couple of tool calls with small output - delegation has its own overhead.
+- Inline only for a known file:line read or a single command with small output.
 - Give each agent a self-contained brief: goal, paths, constraints. It sees nothing of this conversation.
 
 ## Guardrails
