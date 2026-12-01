@@ -35,6 +35,12 @@
       url = "github:anthropics/claude-plugins-official";
       flake = false;
     };
+    # Community LSP plugins: vtsls and svelte-lsp, which the official
+    # marketplace lacks (its typescript-lsp has no .svelte mapping).
+    claude-code-lsps = {
+      url = "github:Piebald-AI/claude-code-lsps";
+      flake = false;
+    };
     yazi-rs-plugins = {
       url = "github:yazi-rs/plugins";
       flake = false;

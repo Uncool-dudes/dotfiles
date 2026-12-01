@@ -141,6 +141,22 @@
         "type": "github"
       }
     },
+    "claude-code-lsps": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1794752553,
+        "narHash": "sha256-acntDMGEVhiD+E4JmT+JiEk+vADuWalyUG5RupH7i5U=",
+        "owner": "Piebald-AI",
+        "repo": "claude-code-lsps",
+        "rev": "793dc928b8ea42e6829b505457daca81a65cb0d9",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Piebald-AI",
+        "repo": "claude-code-lsps",
+        "type": "github"
+      }
+    },
     "claude-plugins-official": {
       "flake": false,
       "locked": {
@@ -738,6 +754,7 @@
     "root": {
       "inputs": {
         "atuin": "atuin",
+        "claude-code-lsps": "claude-code-lsps",
         "claude-plugins-official": "claude-plugins-official",
         "determinate": "determinate",
         "flake-parts": "flake-parts_3",

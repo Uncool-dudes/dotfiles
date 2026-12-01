@@ -30,6 +30,8 @@ in
       # Declared here because enabledPlugins alone never installs them.
       gopls-lsp = "${inputs.claude-plugins-official}/plugins/gopls-lsp";
       rust-analyzer-lsp = "${inputs.claude-plugins-official}/plugins/rust-analyzer-lsp";
+      vtsls = "${inputs.claude-code-lsps}/vtsls";
+      svelte-lsp = "${inputs.claude-code-lsps}/svelte";
 
       # Command-only plugin (no SKILL.md), so it cannot live in the loadout
       # library, which indexes skills.
