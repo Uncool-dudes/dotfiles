@@ -16,6 +16,7 @@
     ../darwin-desktop/file-associations.nix
     ../darwin-desktop/finder-toolbar.nix
     ../darwin-desktop/pastepal.nix
+    ../darwin-desktop/menu-bar-items.nix
   ];
 
   # Spotlight/Alfred don't index the symlinks linkApps creates; stateVersion
