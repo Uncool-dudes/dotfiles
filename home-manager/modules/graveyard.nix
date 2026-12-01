@@ -51,6 +51,7 @@
 # bartender    - no notch on this Mac; Tahoe menu bar settings hide items.
 #                License restore lived in licenses.nix (git history)
 # alcove       - notch Dynamic Island; this Mac's PROLED display has a native one
+# vorssaint    - menu bar keep-awake / system monitor / volume mixer; didn't hold up
 # mysides      - Finder sidebar favorites; nixpkgs ships a 2017 x86_64-only
 #                build (needs Rosetta, being deprecated). Sidebar set by hand
 #                in Finder Settings; config was darwin-desktop/finder-sidebar.nix
