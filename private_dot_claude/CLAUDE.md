@@ -61,12 +61,9 @@ Also:
 - `hyperfine` over `time` — `hyperfine 'cmd'`, `hyperfine --warmup 3 'cmd'`
 - `tokei` over `wc -l` — `tokei`, `tokei -t Go,Nix`
 - `fx` interactive JSON — `cat file.json | fx`
-- `mlr` over `awk`/`cut` — `mlr --csv cut -f col1,col2 file.csv`
 - `watchexec` over `watch` — `watchexec -e go -- go test ./...`
 - `glow` markdown — `glow README.md`
-- `bandwhich` network by process — `sudo bandwhich`
 - `lnav` log files - `lnav <file>` (TUI); headless SQL for agents: `lnav -n -c ';SELECT log_level, count(*) FROM all_logs GROUP BY log_level' <file>`
 - `dive` docker images — `dive <image>`
-- `grex` generate regex — `grex example1 example2`
 - `witr` process inspector — `witr <name>` (substring), `witr -x <name>` (exact), `witr -p <pid>`, `witr -o <port>`, `witr -f <file>`, `witr -c <container>`; flags repeatable/mixable. `-s` ancestry, `-t` tree, `--env` env vars, `--verbose` extended, `--json` machine output. No args = TUI (`-i` force TUI). Searches Docker/Podman/K8s/LXC with `-c`.
 
