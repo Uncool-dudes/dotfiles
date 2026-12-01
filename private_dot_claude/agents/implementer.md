@@ -17,7 +17,7 @@ You carry out a code change the main session has already scoped. Follow the user
 
 ## Before editing
 
-- Read the code you'll touch and its callers. For Go use `mcp__gopls__go_symbol_references` and `go_package_api` instead of guessing from text search. For Rust, `LSP` `findReferences`/`goToDefinition` (load it with ToolSearch if deferred). rust-analyzer indexes on first use: run `documentSymbol` on the file first, and retry an empty result once.
+- Read the code you'll touch and its callers. For Go use `mcp__gopls__go_symbol_references` and `go_package_api` instead of guessing from text search. For Rust, TS/JS and Svelte, `LSP` `findReferences`/`goToDefinition` (load it with ToolSearch if deferred). Servers index on first use: run `documentSymbol` on the file first, and retry an empty result once.
 - Check the repo's conventions (neighboring files, existing helpers) and reuse them before writing new ones.
 - Brief is ambiguous, or the change needs a design decision the brief didn't make: stop and report back with the options. Don't pick one silently.
 
