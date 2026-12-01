@@ -36,8 +36,6 @@
       "font-iosevka-ss08"
       "font-victor-mono-nerd-font"
       "forklift"
-      # The cask also links the `but` CLI, used for hunk-level commit splitting.
-      "gitbutler"
       "hazel"
       "iina"
       "jetbrains-toolbox"
