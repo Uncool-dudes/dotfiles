@@ -10,7 +10,6 @@
   },
   "permissions": {
     "allow": [
-      "Write(~/projects/ratch/localconfigs/**)",
       "Edit(~/projects/ratch/localconfigs/**)",
       "Bash(rg:*)",
       "Bash(fd:*)",
@@ -34,7 +33,8 @@
       "Bash(go build:*)",
       "Bash(go vet:*)",
       "Bash(grepdiff:*)",
-      "Bash(filterdiff:*)"
+      "Bash(filterdiff:*)",
+      "Bash(op:*)"
     ],
     "defaultMode": "auto",
     "deny": [
@@ -48,8 +48,7 @@
     ],
     "ask": [
       "Bash(git push:*)",
-      "Bash(sudo:*)",
-      "Bash(op:*)"
+      "Bash(sudo:*)"
     ]
   },
   "model": "opus",
