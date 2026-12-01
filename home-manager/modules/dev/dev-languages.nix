@@ -107,6 +107,14 @@
     golangci-lint
     # Backs both the gopls-lsp Claude plugin and loadout's `go` profile MCP server.
     gopls
+    delve
+    govulncheck
+    go-migrate
+    # Its checks need postgresql-test-hook, which nixpkgs marks broken on darwin.
+    (tern.overrideAttrs {
+      doCheck = false;
+      nativeCheckInputs = [ ];
+    })
     rustup
     # rustup's rust-analyzer proxy exits 1 under the minimal profile, which
     # breaks the rust-analyzer-lsp Claude plugin. hiPrio wins the bin/ collision.
