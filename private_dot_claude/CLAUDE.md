@@ -18,7 +18,6 @@
 ## Task tracking
 
 - Spec-driven dev tickets -> GitHub Issues (`issue_write` MCP tool), filed in the repo the work belongs to.
-- Everything else (personal, ad-hoc/short-lived dev reminders) -> Things, via `things` skill.
 
 ## Delegation
 
@@ -60,10 +59,7 @@ Git compact:
 Also:
 - `hyperfine` over `time` — `hyperfine 'cmd'`, `hyperfine --warmup 3 'cmd'`
 - `tokei` over `wc -l` — `tokei`, `tokei -t Go,Nix`
-- `fx` interactive JSON — `cat file.json | fx`
 - `watchexec` over `watch` — `watchexec -e go -- go test ./...`
-- `glow` markdown — `glow README.md`
 - `lnav` log files - `lnav <file>` (TUI); headless SQL for agents: `lnav -n -c ';SELECT log_level, count(*) FROM all_logs GROUP BY log_level' <file>`
-- `dive` docker images — `dive <image>`
 - `witr` process inspector — `witr <name>` (substring), `witr -x <name>` (exact), `witr -p <pid>`, `witr -o <port>`, `witr -f <file>`, `witr -c <container>`; flags repeatable/mixable. `-s` ancestry, `-t` tree, `--env` env vars, `--verbose` extended, `--json` machine output. No args = TUI (`-i` force TUI). Searches Docker/Podman/K8s/LXC with `-c`.
 
