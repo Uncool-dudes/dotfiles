@@ -4,7 +4,7 @@ No co-authorship lines. Ever. No attribution trailers either: never add `Claude-
 Scope should name what's actually affected - service/module/package, not a vague feature label. Omit scope entirely when nothing fits - don't force one.
 No em dashes anywhere - messages, code, comments, docs. Use `-` or `--`.
 
-File has mixed unrelated changes: `git add -p`, stage only the concern this commit covers. Don't whole-file `add` across unrelated hunks.
+File has mixed unrelated changes: stage only the concern this commit covers. `git add -p` is interactive, so use `git diff -- <file> | grepdiff --output-matching=hunk '<regex>' | git apply --cached` (or `filterdiff --hunks=<n>` to pick by number). Don't whole-file `add` across unrelated hunks.
 
 Body (when needed): problem first, then solution. Write as if reader has zero context - no "fixes the bug from earlier," no assuming they saw the diff. For fix commits: what broke and how it manifested, then what changed and why. Terse, no rambling, no prose padding.
 
