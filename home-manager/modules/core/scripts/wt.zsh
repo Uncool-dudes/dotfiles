@@ -49,6 +49,21 @@ copy_local_files() {
   done
 }
 
+# Untracked Claude context, symlinked instead of copied so edits in the main
+# checkout reach every worktree. Worktrees are siblings of the repo, so the
+# repo's CLAUDE.md is not an ancestor Claude Code would find on its own.
+LINKED_FILES=(CLAUDE.md CLAUDE.local.md .claude/rules)
+
+link_local_files() {
+  local src="$1" dst="$2" f
+  for f in "${LINKED_FILES[@]}"; do
+    [[ -e "$src/$f" && ! -e "$dst/$f" && ! -L "$dst/$f" ]] || continue
+    mkdir -p "$(dirname "$dst/$f")"
+    ln -s "$src/$f" "$dst/$f"
+    gum log -l info "linked $f"
+  done
+}
+
 cmd_add() {
   local name="${1:-}" base="${2:-}"
   [[ -n "$name" ]] || usage
@@ -72,6 +87,7 @@ cmd_add() {
     git worktree add -b "$name" "$target" "$base"
   fi
   copy_local_files "$(repo_root)" "$target"
+  link_local_files "$(repo_root)" "$target"
   (( $+commands[zoxide] )) && zoxide add "$target"
 
   # machine-parsed by the `worktree` Claude skill - keep as plain stdout, not gum.
