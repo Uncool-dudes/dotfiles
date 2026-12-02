@@ -7,5 +7,6 @@
     ../dev/ssh.nix
     ../dev/lazydocker.nix
     ../dev/dev-languages.nix
+    ../dev/db-migrations.nix
   ];
 }
