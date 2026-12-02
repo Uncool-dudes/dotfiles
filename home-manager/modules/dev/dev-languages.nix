@@ -115,6 +115,8 @@
       doCheck = false;
       nativeCheckInputs = [ ];
     })
+    # Flags migrations that take heavy locks or rewrite tables.
+    squawk
     rustup
     # rustup's rust-analyzer proxy exits 1 under the minimal profile, which
     # breaks the rust-analyzer-lsp Claude plugin. hiPrio wins the bin/ collision.
