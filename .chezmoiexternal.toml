@@ -1,0 +1,8 @@
+# Private per-project context (CLAUDE.md etc.), kept out of this public repo.
+# Without access the clone fails and nothing else depends on it.
+["work"]
+    type = "git-repo"
+    url = "git@github.com:Uncool-dudes/work.git"
+    refreshPeriod = "24h"
+    # Local edits there are normal; never let a refresh merge over them.
+    pull.args = ["--ff-only"]
