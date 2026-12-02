@@ -9,5 +9,6 @@
     ../dev/dev-languages.nix
     ../dev/db-migrations.nix
     ../dev/river-status.nix
+    ../dev/pg-owner-audit.nix
   ];
 }
