@@ -50,6 +50,20 @@ Meaningful on prod; staging has little traffic.
 - Dead tuples and vacuum: `pg_stat_user_tables` (`n_dead_tup`, `last_autovacuum`, `last_autoanalyze`).
 - Sequences near their limit: `pg_sequences` (`last_value` vs `max_value`).
 
+## Migration state
+
+- "Is migration N applied / is the DB dirty": `migrate-status <migrations-dir> "service=<svc>-ro dbname=<db>"` (golang-migrate) or `tern-status` (tern). Both already set read-only and a timeout.
+- Find the migrations dir from the repo's `CLAUDE.md` / `.claude/rules/`; if undocumented, search for a `migrations` dir matching the database name. Never switch branches; for another ref's files use `git archive <ref> <dir> | tar -x -C "$(mktemp -d)"` and delete it after. Always state which ref you compared against.
+- Report the meaning of the exit code (0 up to date, 1 pending + which files, 2 dirty/db ahead/bad numbering, 3 connection), not the raw output.
+- Every DB of a repo at once: `migrate-status --all <repo-root> "service=<svc>-ro dbname={db}"` (db name = parent dir of each `migrations` dir; dirs of the other tool are listed as skipped).
+- Live schema vs migrations (manual hotfixes, half-applied changes): `schema-drift <migrations-dir> "<conninfo>"`. It applies migrations up to the live version in a local throwaway cluster, so a DB that is merely behind isn't drift.
+
+## Tool scripts
+
+All read-only, all take any libpq conninfo; exit 0 clean, 1 findings, 3 usage/connection.
+- River job queue health: `river-status [--kind k] [--since 24h] "<conninfo>"` (state counts, backlog, stuck running, recent failures with last error; never prints job args).
+- Ownership and role membership: `pg-owner-audit [--admin-role r] [--expect-owner r] [--all-dbs] "<conninfo>"`. Key finding is owner roles the admin role isn't a member of (managed Postgres admins can't manage those objects).
+
 ## Hand-back
 
 - Direct answer first.
