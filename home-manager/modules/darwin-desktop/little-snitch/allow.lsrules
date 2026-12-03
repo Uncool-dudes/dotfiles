@@ -1,6 +1,6 @@
 {
   "name": "Ananth allow rules",
-  "description": "Pre-allows known-good traffic so Little Snitch only asks about new connections. Apps are matched by code ID (team ID + bundle ID), which survives app updates. Unsigned Nix binaries change path on every update, so their infrastructure is allowed by domain for any process instead. Format: https://help.obdev.at/littlesnitch6/adv-lsrules-file-format",
+  "description": "Pre-allows known-good traffic so Little Snitch only asks about new connections, and denies telemetry the blocklists miss. Apps are matched by code ID (team ID + bundle ID), which survives app updates. Unsigned Nix binaries change path on every update, so their infrastructure is allowed by domain for any process instead. Format: https://help.obdev.at/littlesnitch6/adv-lsrules-file-format",
   "rules": [
     {
       "action": "allow",
@@ -174,14 +174,32 @@
     },
     {
       "action": "allow",
+      "process": "identifier.UBF8T346G9/com.microsoft.autoupdate.fba",
+      "remote-hosts": [
+        "res.public.onecdn.static.microsoft",
+        "officeci-mauservice.azurewebsites.net"
+      ],
+      "notes": "Microsoft Update Assistant (MAU background agent); exact hosts since azurewebsites.net is any Azure tenant"
+    },
+    {
+      "action": "allow",
       "process": "identifier.JQ525L2MZD/com.adobe.Acrobat.Pro",
       "remote-domains": [
         "adobe.com",
         "adobe.io",
         "adobelogin.com",
-        "acrobat.com"
+        "acrobat.com",
+        "echosign.com"
       ],
-      "notes": "Acrobat licensing, sign-in, cloud documents"
+      "notes": "Acrobat licensing, sign-in, cloud documents, Adobe Sign (echosign.com)"
+    },
+    {
+      "action": "allow",
+      "process": "identifier.JQ525L2MZD/com.adobe.ARMDCHelper",
+      "remote-hosts": [
+        "armmf.adobe.com"
+      ],
+      "notes": "Acrobat Update Helper"
     },
     {
       "action": "allow",
@@ -204,7 +222,8 @@
       "action": "allow",
       "process": "identifier.6W6K75YWQ9/com.pilotmoon.popclip",
       "remote-domains": [
-        "pilotmoon.com"
+        "pilotmoon.com",
+        "popclip.app"
       ],
       "notes": "PopClip updates and extensions"
     },
@@ -282,6 +301,14 @@
     },
     {
       "action": "allow",
+      "process": "identifier.T78DK947F2/com.onmyway133.PastePal",
+      "remote-domains": [
+        "revenuecat.com"
+      ],
+      "notes": "PastePal license (RevenueCat). Link previews of copied URLs are left to prompt"
+    },
+    {
+      "action": "allow",
       "process": "identifier.NTY7FVCEKP/net.kovidgoyal.calibre",
       "remote-domains": [
         "calibre-ebook.com"
@@ -310,27 +337,41 @@
     },
     {
       "action": "allow",
+      "process": "identifier.G43BCU2T37/org.pqrs.Karabiner-Updater",
+      "remote-domains": [
+        "pqrs.org"
+      ],
+      "notes": "Karabiner's updater helper is what actually checks pqrs.org"
+    },
+    {
+      "action": "allow",
       "process": "identifier.RDDXV84A73/com.lowtechguys.Clop",
       "remote-domains": [
-        "lowtechguys.com"
+        "lowtechguys.com",
+        "paddle.com",
+        "paddleapi.com"
       ],
-      "notes": "Clop updates and license"
+      "notes": "Clop updates and Paddle license"
     },
     {
       "action": "allow",
       "process": "identifier.RDDXV84A73/com.lowtechguys.rcmd",
       "remote-domains": [
-        "lowtechguys.com"
+        "lowtechguys.com",
+        "paddle.com",
+        "paddleapi.com"
       ],
-      "notes": "rcmd updates and license"
+      "notes": "rcmd updates and Paddle license"
     },
     {
       "action": "allow",
       "process": "identifier.RDDXV84A73/com.lowtechguys.Cling",
       "remote-domains": [
-        "lowtechguys.com"
+        "lowtechguys.com",
+        "paddle.com",
+        "paddleapi.com"
       ],
-      "notes": "Cling updates and license"
+      "notes": "Cling updates and Paddle license"
     },
     {
       "action": "allow",
@@ -387,7 +428,11 @@
         "npmjs.org",
         "pypi.org",
         "pythonhosted.org",
-        "crates.io"
+        "crates.io",
+        "pub.dev",
+        "rubygems.org",
+        "luarocks.org",
+        "cocoapods.org"
       ],
       "notes": "Language package registries"
     },
@@ -404,6 +449,16 @@
       "action": "allow",
       "process": "any",
       "remote-domains": [
+        "terraform.io",
+        "hashicorp.com",
+        "infracost.io"
+      ],
+      "notes": "Terraform providers/registry and infracost pricing API (Nix binaries, path changes per update)"
+    },
+    {
+      "action": "allow",
+      "process": "any",
+      "remote-domains": [
         "dash0.com"
       ],
       "notes": "Dash0 MCP server and OTel export from Claude Code (Nix binary, path changes per update)"
@@ -413,7 +468,9 @@
       "process": "any",
       "remote-domains": [
         "anthropic.com",
-        "claude.ai"
+        "claude.ai",
+        "claude.com",
+        "claudeusercontent.com"
       ],
       "notes": "Claude Code (Nix binary, path changes per update)"
     },
@@ -430,9 +487,10 @@
       "action": "allow",
       "process": "any",
       "remote-domains": [
-        "argotunnel.com"
+        "argotunnel.com",
+        "cloudflareaccess.org"
       ],
-      "notes": "cloudflared tunnels (Homebrew binary, path changes per upgrade)"
+      "notes": "cloudflared tunnels and Access login (Homebrew binary, path changes per upgrade)"
     },
     {
       "action": "allow",
@@ -461,6 +519,35 @@
     {
       "action": "allow",
       "process": "any",
+      "remote-domains": [
+        "ratch.ai"
+      ],
+      "ports": "22",
+      "protocol": "tcp",
+      "notes": "ssh via Nix openssh (programs.ssh), path changes per update: Ratch servers"
+    },
+    {
+      "action": "allow",
+      "process": "any",
+      "remote-hosts": [
+        "ssh.ananthp.dev",
+        "git.ananthp.dev"
+      ],
+      "ports": "2222-2223",
+      "protocol": "tcp",
+      "notes": "ssh via Nix openssh: ssh.ananthp.dev (2222), git.ananthp.dev (2223)"
+    },
+    {
+      "action": "allow",
+      "process": "any",
+      "remote-addresses": "34.14.162.237, 34.100.233.89",
+      "ports": "22",
+      "protocol": "tcp",
+      "notes": "ssh via Nix openssh to hosts reached by IP"
+    },
+    {
+      "action": "allow",
+      "process": "any",
       "remote-addresses": "100.64.0.0-100.127.255.255",
       "notes": "Tailnet (Tailscale CGNAT range): own devices stay reachable on Untrusted"
     },
@@ -483,10 +570,47 @@
     {
       "action": "allow",
       "process": "any",
-      "remote-hosts": [
-        "atuin.ananthp.dev"
+      "remote-domains": [
+        "ananthp.dev"
       ],
-      "notes": "Atuin history sync (Nix binary, path changes per update)"
+      "notes": "Own domains (Cloudflare): Atuin sync and other self-hosted services, any process"
+    },
+    {
+      "action": "allow",
+      "process": "any",
+      "remote-domains": [
+        "ratch.ai",
+        "ratch.io"
+      ],
+      "ports": "443",
+      "protocol": "tcp",
+      "notes": "Ratch APIs: go test binaries, xh, Claude Code (paths change per build)"
+    },
+    {
+      "action": "deny",
+      "process": "any",
+      "remote-hosts": [
+        "log.tailscale.com"
+      ],
+      "notes": "Tailscale logtail upload (~1 MB/2 wk); more specific than the tailscale.com allow, so it wins. Costs Tailscale support the ability to debug this node"
+    },
+    {
+      "action": "deny",
+      "process": "any",
+      "remote-hosts": [
+        "sstats.adobe.com",
+        "aepxlg.adobe.com"
+      ],
+      "notes": "Adobe analytics (Acrobat resource synchronizer, adobe.com pages); not covered by HaGeZi PRO"
+    },
+    {
+      "action": "deny",
+      "process": "any",
+      "remote-domains": [
+        "adobess.com",
+        "adobedtm.com"
+      ],
+      "notes": "Adobe analytics (Acrobat resource synchronizer, adobe.com pages); not covered by HaGeZi PRO"
     }
   ]
 }
